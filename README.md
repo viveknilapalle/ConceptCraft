@@ -1,72 +1,112 @@
 # ConceptCraft 🎨
 
-### Transforming Technical Concepts into Interactive Web Experiences
+### Learn concepts. Craft experiences.
 
-ConceptCraft is a collection of frontend projects where technology meets creativity. The goal is to transform technical concepts and subjects into visually appealing, interactive, and easy-to-understand educational websites while exploring and practising modern frontend development.
+ConceptCraft is a collection of frontend projects that transform technical subjects into interactive and easy-to-explore educational websites.
 
-Instead of limiting learning to traditional notes and documentation, ConceptCraft turns concepts into engaging web experiences.
+The idea is to combine two things: strengthening my understanding of technical topics and improving my frontend development skills by building complete, subject-focused web experiences.
 
-## 🚀 About the Project
+🌐 **Live website:** [https://viveknilapalle.github.io/ConceptCraft/](https://viveknilapalle.github.io/ConceptCraft/)
 
-This repository brings together two areas of learning:
+---
 
-- **Frontend Development:** Exploring HTML, CSS, JavaScript, React, and other frontend technologies through practical projects.
-- **Technical Learning:** Revisiting and strengthening knowledge of subjects such as SQL, Python, DBMS, Statistics, Machine Learning, and more by presenting them through educational websites.
+## 🚀 Explore the Projects
 
-Each project focuses on a particular subject and aims to make its concepts easier to explore, understand, and revise.
-
-## 📚 Projects
-
-| # | Project | Description | Status |
+| Project | Description | Status | Live Website |
 |---|---|---|---|
-| 01 | SQL Atlas | An interactive learning dashboard covering SQL fundamentals, queries, joins, aggregations, database design, and interview questions. | Completed |
+| **SQL Atlas** | An interactive SQL learning dashboard covering fundamentals, queries, joins, aggregation, subqueries, database design, advanced SQL, and interview practice. | Available | [Open SQL Atlas](https://viveknilapalle.github.io/ConceptCraft/SQL-atlas/) |
+| **Python Atlas** | A subject-focused resource for Python programming concepts, examples, and revision. | Planned | Coming soon |
+| **DBMS Atlas** | A learning resource for database management concepts, data models, normalization, and transactions. | Planned | Coming soon |
+| **Statistics Atlas** | An interactive resource for statistics, probability, distributions, and data analysis. | Planned | Coming soon |
+| **Machine Learning Atlas** | A learning resource for machine learning concepts, algorithms, and model evaluation. | Planned | Coming soon |
 
-*More subject-based projects will be added as the collection grows.*
+*The collection will grow as new subjects and frontend projects are developed.*
+
+## 🎯 Project Goals
+
+- Transform technical concepts into structured educational websites.
+- Practise frontend development through complete projects.
+- Create clean, responsive, and accessible user interfaces.
+- Make technical topics easier to navigate, understand, and revise.
+- Experiment with different layouts, visual styles, and interactions.
+- Explore frontend technologies progressively through practical implementation.
 
 ## 🛠️ Technologies
 
-The repository explores frontend technologies, including:
+The technologies used may vary between projects. The collection focuses on:
 
 - HTML5
 - CSS3
 - JavaScript
-- React.js
+- React
 - Responsive Web Design
 - DOM Manipulation
-- Modern UI Design
+- UI Design and Accessibility
 
-The technology stack may vary depending on the individual project.
-
-## 🎯 What This Repository Focuses On
-
-- Building complete frontend websites around technical subjects.
-- Creating clean, intuitive, and responsive user interfaces.
-- Making educational content easier to navigate and understand.
-- Practising frontend concepts through real-world implementations.
-- Experimenting with different layouts, designs, and interactions.
-- Improving both technical understanding and development skills.
+Projects may use plain HTML, CSS, and JavaScript or frontend frameworks where appropriate. The websites are intended to be frontend-only; backend services and database integrations are not required for the current projects.
 
 ## 📁 Repository Structure
 
 ```text
 ConceptCraft/
 │
-├── SQL-Atlas/
-│   ├── sql_atlas.html
-│   └── README.md
+├── index.html                  # ConceptCraft project gallery
+├── README.md                   # Repository overview
 │
-└── next comming soon..
+├── SQL-atlas/
+│   ├── index.html              # SQL Atlas website
+│   └── README.md               # SQL Atlas documentation
+│
+├── Python-atlas/
+│   └── ...
+│
+├── DBMS-atlas/
+│   └── ...
+│
+├── Statistics-atlas/
+│   └── ...
+│
+└── Machine-Learning-atlas/
+    └── ...
 ```
 
-*The structure is illustrative and may evolve as new projects and technologies are introduced.*
+The root `index.html` is the landing page for the collection. Each subject project lives in its own folder and has its own `index.html`, allowing it to be opened through a separate URL.
+
+## 🌐 Deployment
+
+ConceptCraft is hosted using **GitHub Pages**.
+
+- **Main collection:** [https://viveknilapalle.github.io/ConceptCraft/](https://viveknilapalle.github.io/ConceptCraft/)
+- **SQL Atlas:** [https://viveknilapalle.github.io/ConceptCraft/SQL-atlas/](https://viveknilapalle.github.io/ConceptCraft/SQL-atlas/)
+
+### GitHub Pages configuration
+
+The repository is configured to publish from:
+
+- **Branch:** `main`
+- **Folder:** `/ (root)`
+
+To publish a new subject project:
+
+1. Create a folder for the project in the repository root.
+2. Add that project's `index.html` and supporting CSS, JavaScript, and assets.
+3. Add a project-specific `README.md`.
+4. Add a link to the project in the root `index.html` and update the project list in this README.
+5. Push the changes to the publishing branch and wait for GitHub Pages to finish deploying.
+
+Each project can then be accessed at:
+
+```text
+https://viveknilapalle.github.io/ConceptCraft/<project-folder>/
+```
+
+Use the exact folder-name capitalization in links because GitHub Pages paths are case-sensitive.
 
 ## 💡 The Idea Behind ConceptCraft
 
-Learning becomes more meaningful when concepts are not just studied but also built, visualized, and presented.
+Learning becomes more meaningful when concepts are not only studied but also built, visualized, and presented.
 
-ConceptCraft is my space to experiment, create, and connect frontend development with the technical subjects I learn.
-
-Every project is an opportunity to understand something better and build something useful along the way.
+ConceptCraft is my space to experiment, create, and connect frontend development with the technical subjects I learn. Every project is an opportunity to understand something better while building something useful along the way.
 
 ---
 
