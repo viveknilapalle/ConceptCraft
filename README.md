@@ -52,7 +52,7 @@ The technology stack may vary depending on the individual project.
 ConceptCraft/
 │
 ├── SQL-Atlas/
-│   ├── sql_atlas.html
+│   ├── index.html
 │   └── README.md
 │
 └── next comming soon..
