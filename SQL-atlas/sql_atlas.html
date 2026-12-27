@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Atlas — Interactive Learning Dashboard</title>
+<style>
+:root{--bg:#0b100e;--side:#101713;--panel:#151e19;--panel2:#1b2820;--line:#2a3a30;--text:#edf4ed;--muted:#9aaa9e;--lime:#c8f36b;--mint:#82dfb7;--blue:#9bc8ff;--orange:#ffc184;--pink:#f0a8c5;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{background:var(--side);border-right:1px solid var(--line);padding:25px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;align-items:center;gap:11px;padding:4px 8px 28px}.logo-mark{width:34px;height:34px;border-radius:11px;background:var(--lime);color:#172016;display:grid;place-items:center;font-weight:950;font-size:17px}.logo b{font-size:15px;letter-spacing:.04em}.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em}
+.nav-label{color:#6f8275;font-size:10px;font-weight:850;letter-spacing:.16em;padding:14px 10px 8px}.nav{display:flex;flex-direction:column;gap:4px}.nav button{border:0;background:transparent;color:#aab9ae;text-align:left;padding:10px 11px;border-radius:10px;display:flex;align-items:center;gap:11px;font-size:13px}.nav button:hover{background:#1b2820;color:white}.nav button.active{background:#293a2a;color:var(--lime);font-weight:750}.nav .ico{width:20px;text-align:center;font-size:15px}
+.side-tip{margin:28px 4px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#141e18}.side-tip b{color:var(--lime);font-size:11px;letter-spacing:.1em}.side-tip p{font-size:12px;color:var(--muted);margin:7px 0 0}
+main{min-width:0;padding:28px clamp(18px,4vw,52px) 60px;max-width:1500px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:32px}.crumb{color:var(--muted);font-size:12px}.crumb strong{color:var(--text)}.top-actions{display:flex;gap:9px;align-items:center}.search{width:min(260px,40vw);background:#131b16;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text);outline:none}.search:focus{border-color:var(--lime)}.progress-pill{font-size:11px;color:var(--lime);border:1px solid #405333;padding:7px 10px;border-radius:99px;white-space:nowrap}
+.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--mint);font-size:10px;letter-spacing:.2em;font-weight:850;text-transform:uppercase}.page-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:5px 0 25px}.page-head h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.065em;line-height:1;margin:10px 0}.page-head p{color:var(--muted);max-width:670px;margin:0}.head-count{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#1a261f,#131b16);border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0;box-shadow:0 6px 22px #0002}.c12{grid-column:span 12}.c8{grid-column:span 8}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}.c3{grid-column:span 3}.card h2{font-size:17px;letter-spacing:-.025em;margin:5px 0 9px}.card h3{font-size:14px;margin:0 0 7px}.card p{color:var(--muted);margin:7px 0}.label{font-size:10px;color:var(--lime);letter-spacing:.16em;font-weight:850;text-transform:uppercase}.muted{color:var(--muted)}.big-stat{font-size:42px;font-weight:900;letter-spacing:-.07em;line-height:1}.big-stat em{font-style:normal;color:var(--lime)}
+.code{background:#0b120e;border:1px solid #29392f;border-radius:11px;padding:13px 15px;margin:12px 0;color:#dce9df;font:12px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.kw{color:var(--lime)}.fn{color:var(--blue)}.str{color:var(--orange)}.comment{color:#788c7d}.tag{display:inline-block;border-radius:6px;padding:3px 7px;background:#28372c;color:var(--mint);font-size:10px;font-weight:800;margin:3px 3px 0 0}
+.callout{border-left:3px solid var(--lime);padding:10px 13px;background:#202d22;border-radius:0 9px 9px 0;color:#d9e5d9;margin:12px 0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini{background:#111a14;border:1px solid var(--line);border-radius:12px;padding:14px}.mini b{display:block;margin-bottom:5px}.mini p{font-size:12px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:12px;margin-top:10px}th{text-align:left;color:var(--lime);font-size:10px;letter-spacing:.12em;text-transform:uppercase}td,th{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}td{color:#c4d0c6}tr:last-child td{border-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:15px}.step{background:#111a14;border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center}.step b{display:block;color:var(--lime);font-size:11px}.step span{font-size:10px;color:var(--muted)}
+.list{display:grid;gap:10px}.list-item{display:flex;gap:10px;align-items:flex-start}.num{flex:0 0 25px;height:25px;border-radius:8px;background:#2b3a2c;color:var(--lime);display:grid;place-items:center;font-weight:900;font-size:11px}.list-item b{display:block;font-size:13px}.list-item span{display:block;color:var(--muted);font-size:12px}
+.action{border:1px solid var(--line);background:#1d2a21;color:var(--text);padding:9px 12px;border-radius:9px;font-size:12px}.action:hover{border-color:var(--lime);color:var(--lime)}.action.primary{background:var(--lime);border-color:var(--lime);color:#172016;font-weight:850}
+.quiz-q{font-size:16px;font-weight:750;margin:12px 0}.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.answers button{text-align:left;background:#111a14;color:#dce6dd;border:1px solid var(--line);border-radius:9px;padding:10px}.answers button:hover{border-color:var(--lime)}.answers button.correct{border-color:var(--mint);background:#1b3528}.answers button.wrong{border-color:var(--pink);background:#35212b}.feedback{font-size:12px;color:var(--muted);min-height:22px;margin-top:9px}
+.hero-card{background:linear-gradient(125deg,#c9f36d,#9fcf58);color:#1a2717;border:0}.hero-card .label,.hero-card p{color:#35472c}.hero-card h2{font-size:26px;line-height:1.1}.hero-card .big-stat em{color:white}
+.footer{color:#6f8074;font-size:11px;border-top:1px solid var(--line);margin-top:30px;padding-top:15px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:950px){.app{grid-template-columns:205px minmax(0,1fr)}.c8,.c7{grid-column:span 12}.c5,.c4,.c3{grid-column:span 6}}
+@media(max-width:650px){.app{display:block}.sidebar{position:relative;height:auto;padding:13px 14px;border-right:0;border-bottom:1px solid var(--line)}.logo{padding:0 4px 12px}.nav-label,.side-tip{display:none}.nav{display:flex;flex-direction:row;overflow-x:auto;padding-bottom:3px}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav .ico{display:none}main{padding:20px 14px 40px}.topbar{margin-bottom:22px}.progress-pill{display:none}.c12,.c8,.c7,.c6,.c5,.c4,.c3{grid-column:span 12}.two-col{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,1fr)}.page-head{display:block}.head-count{text-align:left;margin-top:10px}.footer{display:block}.footer span{display:block;margin:5px 0}}
+
+/* Office-inspired light theme: calm canvas, paper-like cards, restrained blue accents */
+:root{--bg:#f3f6fa;--side:#ffffff;--panel:#ffffff;--panel2:#f7f9fc;--line:#d9e1eb;--text:#243247;--muted:#64748b;--lime:#2563a6;--mint:#187a68;--blue:#245fa5;--orange:#a65b16;--pink:#b23b55;--shadow:0 8px 24px #24324712}
+body{background:var(--bg);color:var(--text)}
+.sidebar{background:#fff;border-right:1px solid #dce3ec;box-shadow:2px 0 12px #24324708}
+.logo-mark{background:#e7f0fb;color:#1f5f9e;border:1px solid #cbdcf0}
+.nav-label{color:#7b8798}.nav button{color:#526176}.nav button:hover{background:#f0f5fb;color:#1f5f9e}.nav button.active{background:#e8f1fb;color:#1f5f9e}
+.side-tip{background:#f6f9fd;border-color:#dce5f0}.side-tip b{color:#1f5f9e}
+.search{background:#fff;border-color:#d6dfeb;color:#243247}.search:focus{border-color:#4d83bd;box-shadow:0 0 0 3px #4d83bd20}
+.progress-pill{color:#1f5f9e;border-color:#c7d9ed;background:#f5f9fe}
+.eyebrow{color:#34765f}.page-head h1{color:#243247}.card{background:#fff;border-color:#dce4ee;box-shadow:var(--shadow)}
+.label{color:#2563a6}.code{background:#f4f7fb;border-color:#dce4ee;color:#26364b}.kw{color:#185da8}.fn{color:#147565}.str{color:#a65b16}.comment{color:#738196}
+.tag{background:#eaf2fb;color:#245f9c}.callout{background:#eef5fc;color:#34465c;border-left-color:#3478b9}
+.mini,.step{background:#f7f9fc;border-color:#e0e7ef}.num{background:#e7f0fb;color:#205f9e}
+table th{color:#245f9c}td,th{border-bottom-color:#e4eaf1}td{color:#3e4d61}tbody tr:nth-child(even){background:#f8fafc}
+.action{background:#f5f8fc;color:#31445d;border-color:#d8e2ed}.action:hover{border-color:#6b94bf;color:#1f5f9e}.action.primary{background:#2563a6;border-color:#2563a6;color:#fff}
+.hero-card{background:linear-gradient(125deg,#e6f0fb,#d7e8f8);color:#203b59;border:1px solid #cbdced}.hero-card .label,.hero-card p{color:#47627f}.hero-card .big-stat em{color:#2563a6}
+.footer{color:#7a8798;border-color:#dce4ee}
+.details-hint{color:#64748b;font-size:12px}.sql-copy{float:right;margin:0 0 8px 10px;border:1px solid #cbd8e7;background:#fff;color:#285f98;border-radius:7px;padding:5px 9px;font-size:11px}.sql-copy:hover{background:#edf4fb}
+details{border-top:1px solid #e3e9f0;margin-top:12px;padding-top:10px}details summary{cursor:pointer;color:#245f9c;font-weight:700;font-size:13px}details[open] summary{margin-bottom:10px}pre{background:#f4f7fb;border:1px solid #dce4ee;border-radius:10px;padding:13px;overflow:auto;color:#26364b;font-size:12px;line-height:1.65}pre code{white-space:pre}
+@media(max-width:650px){.sidebar{background:#fff}.nav button.active{background:#e8f1fb}}
+
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo"><div class="logo-mark">Σ</div><div><b>SQL ATLAS</b><small>THE DATABASE PLAYBOOK</small></div></div>
+  <div class="nav-label">LEARNING PATH</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="overview"><span class="ico">◈</span>Overview</button>
+    <button data-page="basics"><span class="ico">⌘</span>SQL Basics</button>
+    <button data-page="filter"><span class="ico">⌕</span>Filtering & Sorting</button>
+    <button data-page="joins"><span class="ico">⧉</span>Joins</button>
+    <button data-page="aggregate"><span class="ico">▥</span>Grouping & Aggregates</button>
+    <button data-page="subqueries"><span class="ico">↳</span>Subqueries & CTEs</button>
+    <button data-page="modify"><span class="ico">✎</span>Changing Data</button>
+    <button data-page="design"><span class="ico">◇</span>Database Design</button>
+    <button data-page="advanced"><span class="ico">✳</span>Advanced SQL</button>
+    <button data-page="practical"><span class="ico">▤</span>SQL Interview Queries</button>
+  </nav>
+  <div class="side-tip"><b>HOW TO STUDY</b><p>One page at a time. Read the rule, trace the query, then explain it from memory. Short daily recall beats passive rereading.</p></div>
+</aside>
+<main>
+  <div class="topbar"><div class="crumb">SQL Atlas <span class="muted">/</span> <strong id="crumb">Overview</strong></div><div class="top-actions"><input class="search" id="search" placeholder="Search this page…"><div class="progress-pill">10 learning areas + practical examples</div></div></div>
+
+<section class="page active" id="overview">
+ <div class="page-head"><div><div class="eyebrow">Your SQL command centre</div><h1>Understand the data.<br><span style="color:var(--lime)">Ask better questions.</span></h1><p>A multi-page guide to SQL, from your first SELECT to joins, data modelling, transactions and performance. Choose a topic from the sidebar.</p></div><div class="head-count">LEARNING PATH<br><b style="color:var(--lime);font-size:25px">01 — 10</b></div></div>
+ <div class="grid">
+  <article class="card c8 hero-card"><div class="label">THE BIG IDEA</div><h2>SQL is a language for describing the data you want.</h2><div class="big-stat">Ask <em>→</em> Query <em>→</em> Result</div><p>Think in sets of rows and columns. State the conditions; the database finds the matching result.</p></article>
+  <article class="card c4"><div class="label">START HERE</div><h2>How to use this dashboard</h2><div class="list"><div class="list-item"><div class="num">1</div><div><b>Learn the shape</b><span>Understand the concept before memorising syntax.</span></div></div><div class="list-item"><div class="num">2</div><div><b>Read the query</b><span>Follow what each clause contributes.</span></div></div><div class="list-item"><div class="num">3</div><div><b>Recall it</b><span>Solve the practical SQL questions without looking.</span></div></div></div></article>
+  <article class="card c7"><div class="label">THE QUERY MENTAL MODEL</div><h2>SQL's logical processing order</h2><p>Although you write SELECT first, the logical order starts with the data source.</p><div class="steps"><div class="step"><b>1 FROM</b><span>source</span></div><div class="step"><b>2 WHERE</b><span>rows</span></div><div class="step"><b>3 GROUP BY</b><span>groups</span></div><div class="step"><b>4 HAVING</b><span>groups</span></div><div class="step"><b>5 SELECT</b><span>columns</span></div><div class="step"><b>6 ORDER BY</b><span>sort</span></div></div><div class="callout">Memory hook: FROM finds the data; WHERE filters rows; GROUP BY makes groups; HAVING filters groups.</div></article>
+  <article class="card c5"><div class="label">A FIRST QUERY</div><h2>Read it aloud</h2><div class="code"><span class="kw">SELECT</span> name, salary<br><span class="kw">FROM</span> employees<br><span class="kw">WHERE</span> salary &gt; 50000<br><span class="kw">ORDER BY</span> salary <span class="kw">DESC</span>;</div><p>“Show me each employee's name and salary, where salary is above 50,000, highest first.”</p></article>
+  <article class="card c4"><div class="label">CORE VOCABULARY</div><h2>Know these words</h2><p><b>Database</b> — organised collection of data.</p><p><b>Table</b> — rows and columns.</p><p><b>Row</b> — one record.</p><p><b>Column</b> — one attribute.</p><p><b>Schema</b> — structure and definitions.</p></article>
+  <article class="card c4"><div class="label">SQL FAMILIES</div><h2>What kind of command?</h2><p><span class="tag">DDL</span> CREATE, ALTER, DROP — define structure.</p><p><span class="tag">DML</span> INSERT, UPDATE, DELETE — change rows.</p><p><span class="tag">DQL</span> SELECT — query data (classification varies).</p><p><span class="tag">DCL</span> GRANT, REVOKE — permissions.</p><p><span class="tag">TCL</span> COMMIT, ROLLBACK — transactions.</p></article>
+  <article class="card c4"><div class="label">REMEMBER</div><h2>Three rules worth keeping</h2><p>• SQL keywords are usually case-insensitive.</p><p>• Text values are written in single quotes.</p><p>• Use a semicolon to end a statement in common SQL tools.</p></article>
+  <article class="card c6"><div class="label">A SIMPLE STUDY ROUTINE</div><h2>Learn by doing, not only reading</h2><div class="list"><div class="list-item"><div class="num">1</div><div><b>Read one concept</b><span>Understand the problem the SQL clause solves.</span></div></div><div class="list-item"><div class="num">2</div><div><b>Predict the result</b><span>Before reading the output, decide which rows should remain.</span></div></div><div class="list-item"><div class="num">3</div><div><b>Write it from memory</b><span>Try the practical questions, then reveal the explanation.</span></div></div><div class="list-item"><div class="num">4</div><div><b>Change the requirement</b><span>Adjust a filter, sort order or grouping and predict what changes.</span></div></div></div></article>
+  <article class="card c6"><div class="label">COMMON BEGINNER MISTAKES</div><h2>Check these before trusting a query</h2><p><b>Missing WHERE:</b> UPDATE or DELETE may affect every row.</p><p><b>Wrong JOIN key:</b> can create missing or multiplied rows.</p><p><b>NULL with =:</b> use IS NULL / IS NOT NULL.</p><p><b>Aggregate filter:</b> use HAVING for conditions on grouped results.</p><p><b>SELECT *:</b> return only the columns needed for the task.</p></article>
+  <article class="card c12"><div class="label">DATABASE DIALECT NOTE</div><h2>SQL is common, but not identical everywhere</h2><p>This guide uses mostly standard SQL and PostgreSQL-style examples where date functions are needed. MySQL, SQL Server, Oracle and PostgreSQL differ in functions, pagination, date handling and some data types. Learn the idea first, then check the syntax for the database you use.</p><div class="tag">PostgreSQL examples</div><div class="tag">MySQL differences</div><div class="tag">SQL Server differences</div><div class="tag">Oracle differences</div></article>
+ </div>
+</section>
+
+<section class="page" id="basics">
+ <div class="page-head"><div><div class="eyebrow">01 / Foundations</div><h1>SQL Basics</h1><p>Start with reading data, selecting columns, and understanding the commands that shape a database.</p></div><div class="head-count">FOUNDATION<br><b style="color:var(--lime)">SELECT · DDL</b></div></div>
+ <div class="grid">
+  <article class="card c7"><div class="label">SELECT — THE CORE</div><h2>Choose the columns you want to see</h2><div class="code"><span class="kw">SELECT</span> first_name, city<br><span class="kw">FROM</span> customers;</div><p><b>SELECT *</b> returns all columns. Useful for exploration, but list the columns you need in production queries.</p><div class="callout">SELECT does not change the stored table. It returns a result set.</div></article>
+  <article class="card c5"><div class="label">ALIASES</div><h2>Give output a readable name</h2><div class="code"><span class="kw">SELECT</span> salary * 12 <span class="kw">AS</span> annual_salary<br><span class="kw">FROM</span> employees;</div><p>AS creates a column or table alias. The AS keyword is optional in many dialects.</p></article>
+  <article class="card c6"><div class="label">CREATE A TABLE</div><h2>Define structure and data types</h2><div class="code"><span class="kw">CREATE TABLE</span> students (<br>  student_id <span class="kw">INT PRIMARY KEY</span>,<br>  name <span class="kw">VARCHAR</span>(100),<br>  joined_on <span class="kw">DATE</span><br>);</div></article>
+  <article class="card c6"><div class="label">ALTER & DROP</div><h2>Change or remove structure</h2><div class="code"><span class="kw">ALTER TABLE</span> students<br>  <span class="kw">ADD</span> email <span class="kw">VARCHAR</span>(150);<br><br><span class="kw">DROP TABLE</span> old_students;</div><p>DROP removes the table definition and its data. Be certain before running destructive statements.</p></article>
+  <article class="card c12"><div class="label">COMMON DATA TYPES</div><h2>Pick a type that matches the meaning</h2><table><tr><th>Type</th><th>Typical use</th><th>Remember</th></tr><tr><td>INT / BIGINT</td><td>Whole numbers</td><td>BIGINT supports a larger range.</td></tr><tr><td>DECIMAL(p,s)</td><td>Exact decimal values</td><td>Good for currency; p = precision, s = scale.</td></tr><tr><td>VARCHAR(n)</td><td>Variable-length text</td><td>Maximum length n (implementation varies).</td></tr><tr><td>DATE</td><td>Calendar date</td><td>No time-of-day component.</td></tr><tr><td>TIMESTAMP</td><td>Date and time</td><td>Time-zone behaviour varies by database.</td></tr><tr><td>BOOLEAN</td><td>True/false flag</td><td>Representation varies across systems.</td></tr></table></article>
+ </div>
+</section>
+
+<section class="page" id="filter">
+ <div class="page-head"><div><div class="eyebrow">02 / Shape your result</div><h1>Filtering & Sorting</h1><p>Reduce a result set to the rows you need, combine conditions, and make the output predictable.</p></div></div>
+ <div class="grid">
+  <article class="card c6"><div class="label">WHERE</div><h2>Keep rows that match a condition</h2><div class="code"><span class="kw">SELECT</span> * <span class="kw">FROM</span> orders<br><span class="kw">WHERE</span> status = <span class="str">'Shipped'</span>;</div><p>WHERE is evaluated before grouping. It filters individual rows.</p></article>
+  <article class="card c6"><div class="label">COMBINE CONDITIONS</div><h2>AND, OR, NOT</h2><div class="code"><span class="kw">WHERE</span> country = <span class="str">'India'</span><br>  <span class="kw">AND</span> active = <span class="kw">TRUE</span><br>  <span class="kw">AND NOT</span> city = <span class="str">'Pune'</span>;</div><p>Use parentheses when mixing AND and OR so your intended logic is clear.</p></article>
+  <article class="card c4"><div class="label">MATCHING</div><h2>IN & BETWEEN</h2><div class="code"><span class="kw">WHERE</span> city <span class="kw">IN</span> (<span class="str">'Nashik'</span>, <span class="str">'Pune'</span>)<br><span class="kw">AND</span> price <span class="kw">BETWEEN</span> 100 <span class="kw">AND</span> 500;</div><p>BETWEEN includes both endpoints.</p></article>
+  <article class="card c4"><div class="label">PATTERNS</div><h2>LIKE</h2><div class="code"><span class="kw">WHERE</span> name <span class="kw">LIKE</span> <span class="str">'A%'</span>;</div><p>% = any sequence. _ = exactly one character. Case sensitivity varies by database/collation.</p></article>
+  <article class="card c4"><div class="label">MISSING VALUES</div><h2>NULL checks</h2><div class="code"><span class="kw">WHERE</span> email <span class="kw">IS NULL</span>;</div><p>NULL means unknown or missing. Use IS NULL, not = NULL.</p></article>
+  <article class="card c6"><div class="label">SORTING</div><h2>ORDER BY</h2><div class="code"><span class="kw">ORDER BY</span> created_at <span class="kw">DESC</span>, name <span class="kw">ASC</span>;</div><p>ASC is ascending (default); DESC is descending. Add a tie-breaker for stable ordering.</p></article>
+  <article class="card c6"><div class="label">LIMIT / OFFSET</div><h2>Return a slice of rows</h2><div class="code"><span class="kw">SELECT</span> * <span class="kw">FROM</span> products<br><span class="kw">ORDER BY</span> product_id<br><span class="kw">LIMIT</span> 10 <span class="kw">OFFSET</span> 20;</div><p>Returns up to 10 rows after skipping 20. Syntax differs: SQL Server commonly uses OFFSET…FETCH; Oracle has its own supported forms.</p></article>
+  <article class="card c12"><div class="label">THE NULL TRAP</div><h2>NULL uses three-valued logic</h2><p>A comparison involving NULL usually evaluates to UNKNOWN, not TRUE or FALSE. WHERE keeps only rows where the condition is TRUE.</p><div class="two-col"><div class="mini"><b>Wrong idea</b><p><code>WHERE manager_id = NULL</code> — this will not find missing manager IDs.</p></div><div class="mini"><b>Correct</b><p><code>WHERE manager_id IS NULL</code> — explicitly tests for a missing value.</p></div></div></article>
+ </div>
+</section>
+
+<section class="page" id="joins">
+ <div class="page-head"><div><div class="eyebrow">03 / Connect information</div><h1>Joins</h1><p>Relational data is split across tables. JOIN combines related rows using a matching condition.</p></div></div>
+ <div class="grid">
+  <article class="card c7"><div class="label">THE JOIN PATTERN</div><h2>Match a foreign key to its parent key</h2><div class="code"><span class="kw">SELECT</span> c.customer_name, o.order_date<br><span class="kw">FROM</span> customers <span class="kw">AS</span> c<br><span class="kw">INNER JOIN</span> orders <span class="kw">AS</span> o<br>  <span class="kw">ON</span> c.customer_id = o.customer_id;</div><p>Aliases c and o make long queries easier to read. ON describes how rows relate.</p></article>
+  <article class="card c5"><div class="label">MEMORY MODEL</div><h2>Ask: which side must survive?</h2><div class="list"><div class="list-item"><div class="num">I</div><div><b>INNER</b><span>Only matching pairs.</span></div></div><div class="list-item"><div class="num">L</div><div><b>LEFT</b><span>Every left row, matched right data if present.</span></div></div><div class="list-item"><div class="num">R</div><div><b>RIGHT</b><span>Every right row, matched left data if present.</span></div></div><div class="list-item"><div class="num">F</div><div><b>FULL OUTER</b><span>Every row from both sides.</span></div></div></div></article>
+  <article class="card c6"><div class="label">INNER JOIN</div><h2>Only matches</h2><p>Customers with at least one matching order appear. Customers without orders are excluded.</p><div class="tag">intersection of matches</div></article>
+  <article class="card c6"><div class="label">LEFT JOIN</div><h2>Keep all left-side rows</h2><p>Customers with no orders still appear; order columns are NULL for those rows.</p><div class="tag">preserve left table</div></article>
+  <article class="card c6"><div class="label">OTHER JOIN TYPES</div><h2>Self & cross joins</h2><p><b>SELF JOIN:</b> join a table to itself, e.g. employees to their managers.</p><p><b>CROSS JOIN:</b> every left row paired with every right row (Cartesian product).</p></article>
+  <article class="card c6"><div class="label">COMMON JOIN BUG</div><h2>Filter placement matters</h2><div class="code"><span class="comment">-- Keeps unmatched customers</span><br><span class="kw">FROM</span> customers c<br><span class="kw">LEFT JOIN</span> orders o<br> <span class="kw">ON</span> c.id = o.customer_id<br> <span class="kw">AND</span> o.status = <span class="str">'Paid'</span></div><p>Putting a right-table condition in WHERE can remove NULL-extended rows and effectively turn a LEFT JOIN into an inner-like result.</p></article>
+  <article class="card c12"><div class="label">JOIN CHECKLIST</div><h2>Before you run it</h2><div class="two-col"><div class="mini"><b>1. Identify the relationship</b><p>Which key in one table refers to which key in the other?</p></div><div class="mini"><b>2. Check row multiplication</b><p>One-to-many matches produce multiple output rows per parent.</p></div><div class="mini"><b>3. Decide which rows survive</b><p>Inner, left, right or full outer?</p></div><div class="mini"><b>4. Check for accidental duplicates</b><p>Do not use DISTINCT to hide a join problem without understanding it.</p></div></div></article>
+ </div>
+</section>
+
+<section class="page" id="aggregate">
+ <div class="page-head"><div><div class="eyebrow">04 / Summarise the rows</div><h1>Grouping & Aggregates</h1><p>Turn detailed records into summaries: totals by month, counts by department, average spend by customer.</p></div></div>
+ <div class="grid">
+  <article class="card c7"><div class="label">GROUP BY + AGGREGATE</div><h2>One output row per group</h2><div class="code"><span class="kw">SELECT</span> department,<br>  <span class="fn">COUNT</span>(*) <span class="kw">AS</span> staff_count,<br>  <span class="fn">AVG</span>(salary) <span class="kw">AS</span> avg_salary<br><span class="kw">FROM</span> employees<br><span class="kw">GROUP BY</span> department;</div><p>Rows with the same department are collected into a group; aggregate functions calculate a value for each group.</p></article>
+  <article class="card c5"><div class="label">WHERE vs HAVING</div><h2>Filter at the right stage</h2><div class="two-col"><div class="mini"><b style="color:var(--mint)">WHERE</b><p>Filters input rows before grouping.</p></div><div class="mini"><b style="color:var(--orange)">HAVING</b><p>Filters groups after aggregation.</p></div></div><div class="code"><span class="kw">HAVING</span> <span class="fn">COUNT</span>(*) &gt; 5</div></article>
+  <article class="card c6"><div class="label">AGGREGATE TOOLKIT</div><h2>What each function counts</h2><table><tr><th>Function</th><th>Meaning</th></tr><tr><td>COUNT(*)</td><td>Counts rows in the group.</td></tr><tr><td>COUNT(col)</td><td>Counts non-NULL values in col.</td></tr><tr><td>SUM(col)</td><td>Adds non-NULL values.</td></tr><tr><td>AVG(col)</td><td>Average of non-NULL values.</td></tr><tr><td>MIN / MAX</td><td>Smallest / largest value.</td></tr></table></article>
+  <article class="card c6"><div class="label">GROUPING RULE</div><h2>Selected columns need a rule</h2><p>In standard SQL, a selected expression that is not aggregated generally needs to appear in GROUP BY (some systems allow additional functional-dependency cases).</p><div class="callout">Do not select a random detail column beside an aggregate and expect it to represent the group.</div></article>
+  <article class="card c12"><div class="label">COMPLETE EXAMPLE</div><h2>Departments with an average salary above 60,000</h2><div class="code"><span class="kw">SELECT</span> department, <span class="fn">ROUND</span>(<span class="fn">AVG</span>(salary), 2) <span class="kw">AS</span> avg_salary<br><span class="kw">FROM</span> employees<br><span class="kw">WHERE</span> employment_status = <span class="str">'Active'</span><br><span class="kw">GROUP BY</span> department<br><span class="kw">HAVING</span> <span class="fn">AVG</span>(salary) &gt; 60000<br><span class="kw">ORDER BY</span> avg_salary <span class="kw">DESC</span>;</div><p>First remove inactive employees, then group active employees by department, keep groups above the average threshold, and sort the output.</p></article>
+ </div>
+</section>
+
+<section class="page" id="subqueries">
+ <div class="page-head"><div><div class="eyebrow">05 / Compose queries</div><h1>Subqueries & CTEs</h1><p>Break complex questions into smaller logical steps, and reuse intermediate results clearly.</p></div></div>
+ <div class="grid">
+  <article class="card c6"><div class="label">SCALAR SUBQUERY</div><h2>A query that returns one value</h2><div class="code"><span class="kw">SELECT</span> name<br><span class="kw">FROM</span> employees<br><span class="kw">WHERE</span> salary &gt; (<br>  <span class="kw">SELECT</span> <span class="fn">AVG</span>(salary)<br>  <span class="kw">FROM</span> employees<br>);</div><p>Compare each employee's salary to the single average value returned by the inner query.</p></article>
+  <article class="card c6"><div class="label">IN & EXISTS</div><h2>Test membership or existence</h2><div class="code"><span class="kw">SELECT</span> c.name<br><span class="kw">FROM</span> customers c<br><span class="kw">WHERE EXISTS</span> (<br>  <span class="kw">SELECT</span> 1 <span class="kw">FROM</span> orders o<br>  <span class="kw">WHERE</span> o.customer_id = c.id<br>);</div><p>EXISTS is true when the subquery returns at least one row. Correlated subqueries refer to an outer query row.</p></article>
+  <article class="card c7"><div class="label">CTE — COMMON TABLE EXPRESSION</div><h2>Name a query step with WITH</h2><div class="code"><span class="kw">WITH</span> department_totals <span class="kw">AS</span> (<br>  <span class="kw">SELECT</span> department, <span class="fn">SUM</span>(salary) total_pay<br>  <span class="kw">FROM</span> employees<br>  <span class="kw">GROUP BY</span> department<br>)<br><span class="kw">SELECT</span> *<br><span class="kw">FROM</span> department_totals<br><span class="kw">WHERE</span> total_pay &gt; 1000000;</div><p>A CTE names a result set for the statement that follows. It often makes long queries easier to read and maintain.</p></article>
+  <article class="card c5"><div class="label">WHICH TOOL?</div><h2>Choose by the job</h2><p><b>Subquery:</b> a nested query expression.</p><p><b>CTE:</b> a named query block that improves structure.</p><p><b>JOIN:</b> combine columns from related row sets.</p><div class="callout">A CTE is not automatically faster than a subquery. Optimisation depends on the database engine and query.</div></article>
+  <article class="card c12"><div class="label">SET OPERATIONS</div><h2>Combine compatible result sets</h2><table><tr><th>Operator</th><th>What it does</th><th>Key detail</th></tr><tr><td>UNION</td><td>Combines results and removes duplicate rows.</td><td>Both queries need compatible column counts and types.</td></tr><tr><td>UNION ALL</td><td>Combines results and keeps duplicates.</td><td>Often faster because it does not deduplicate.</td></tr><tr><td>INTERSECT</td><td>Returns rows common to both results.</td><td>Support varies by database.</td></tr><tr><td>EXCEPT / MINUS</td><td>Rows in first result but not second.</td><td>Keyword varies by database.</td></tr></table></article>
+ </div>
+</section>
+
+<section class="page" id="modify">
+ <div class="page-head"><div><div class="eyebrow">06 / Data changes</div><h1>Insert, Update & Delete</h1><p>Read queries are only half the story. Learn how to change data carefully and protect yourself from accidental edits.</p></div></div>
+ <div class="grid">
+  <article class="card c6"><div class="label">INSERT</div><h2>Add new rows</h2><div class="code"><span class="kw">INSERT INTO</span> students (name, city)<br><span class="kw">VALUES</span> (<span class="str">'Asha'</span>, <span class="str">'Nashik'</span>);</div><p>Specify the target columns explicitly. Omitted columns need a default or must allow NULL.</p></article>
+  <article class="card c6"><div class="label">UPDATE</div><h2>Change existing rows</h2><div class="code"><span class="kw">UPDATE</span> employees<br><span class="kw">SET</span> salary = salary * 1.05<br><span class="kw">WHERE</span> department = <span class="str">'Sales'</span>;</div><p>Without WHERE, every row in the table is updated.</p></article>
+  <article class="card c6"><div class="label">DELETE</div><h2>Remove selected rows</h2><div class="code"><span class="kw">DELETE FROM</span> sessions<br><span class="kw">WHERE</span> expires_at &lt; <span class="str">'2025-01-01'</span>;</div><p>Without WHERE, all rows are deleted, but the table remains.</p></article>
+  <article class="card c6"><div class="label">DELETE vs TRUNCATE vs DROP</div><h2>Different levels of removal</h2><table><tr><th>Command</th><th>Effect</th></tr><tr><td>DELETE</td><td>Removes rows; can use WHERE.</td></tr><tr><td>TRUNCATE</td><td>Removes all rows efficiently; behaviour and rollback support vary.</td></tr><tr><td>DROP</td><td>Removes the table object itself.</td></tr></table></article>
+  <article class="card c12"><div class="label">SAFE CHANGE ROUTINE</div><h2>Preview before you modify</h2><div class="steps"><div class="step"><b>1 SELECT</b><span>preview rows</span></div><div class="step"><b>2 WHERE</b><span>check filter</span></div><div class="step"><b>3 BEGIN</b><span>transaction</span></div><div class="step"><b>4 CHANGE</b><span>run update</span></div><div class="step"><b>5 VERIFY</b><span>check result</span></div><div class="step"><b>6 COMMIT</b><span>or rollback</span></div></div><div class="callout">Before UPDATE or DELETE: run a SELECT with the exact same WHERE condition and confirm the rows it targets. Use a transaction where supported.</div></article>
+ </div>
+</section>
+
+<section class="page" id="design">
+ <div class="page-head"><div><div class="eyebrow">07 / Structure your data</div><h1>Database Design</h1><p>Good SQL starts with a good model. Keys, constraints and normalisation keep data consistent.</p></div></div>
+ <div class="grid">
+  <article class="card c6"><div class="label">KEYS</div><h2>Identify and relate rows</h2><table><tr><th>Key</th><th>Purpose</th></tr><tr><td>PRIMARY KEY</td><td>Uniquely identifies each row; cannot be NULL.</td></tr><tr><td>FOREIGN KEY</td><td>Enforces a reference to a key in another or same table.</td></tr><tr><td>UNIQUE</td><td>Prevents duplicate key values (NULL handling varies).</td></tr><tr><td>COMPOSITE KEY</td><td>Key made from multiple columns.</td></tr></table></article>
+  <article class="card c6"><div class="label">CONSTRAINTS</div><h2>Rules enforced by the database</h2><p><b>NOT NULL</b> — value is required.</p><p><b>CHECK</b> — value must satisfy a condition.</p><p><b>DEFAULT</b> — supplies a value when omitted.</p><p><b>REFERENCES</b> — declares a foreign-key relationship.</p><div class="code"><span class="kw">CHECK</span> (age &gt;= 18)</div></article>
+  <article class="card c12"><div class="label">NORMALISATION</div><h2>Reduce unnecessary duplication</h2><div class="grid" style="margin-top:12px"><div class="card c4"><div class="big-stat">1<em>NF</em></div><h3>Atomic values</h3><p>Each cell contains one value; avoid repeating groups and multi-valued columns.</p></div><div class="card c4"><div class="big-stat">2<em>NF</em></div><h3>Full dependency</h3><p>Be in 1NF; every non-key attribute depends on the whole candidate key, not just part of a composite key.</p></div><div class="card c4"><div class="big-stat">3<em>NF</em></div><h3>No transitive dependency</h3><p>Be in 2NF; non-key attributes depend on keys, not on other non-key attributes.</p></div></div><div class="callout">Memory phrase: the key, the whole key, and nothing but the key (a simplified learning mnemonic).</div></article>
+  <article class="card c6"><div class="label">RELATIONSHIPS</div><h2>One-to-one, one-to-many, many-to-many</h2><p><b>1:1</b> — one person has one profile.</p><p><b>1:N</b> — one customer has many orders.</p><p><b>M:N</b> — students take many courses and courses have many students. Use a junction table, e.g. enrolments(student_id, course_id).</p></article>
+  <article class="card c6"><div class="label">INDEXES</div><h2>Speed up reads, add write cost</h2><p>An index is a data structure that can help the database find rows without scanning the whole table.</p><p>Indexes can improve filtering, joins and sorting, but take storage and can slow INSERT, UPDATE and DELETE.</p><div class="code"><span class="kw">CREATE INDEX</span> idx_orders_customer<br><span class="kw">ON</span> orders(customer_id);</div></article>
+ </div>
+</section>
+
+<section class="page" id="advanced">
+ <div class="page-head"><div><div class="eyebrow">08 / Beyond the basics</div><h1>Advanced SQL</h1><p>Window functions, transactions, views and query performance—the tools that make SQL powerful at scale.</p></div></div>
+ <div class="grid">
+  <article class="card c7"><div class="label">WINDOW FUNCTIONS</div><h2>Calculate across related rows without collapsing them</h2><div class="code"><span class="kw">SELECT</span> employee_name, department, salary,<br>  <span class="fn">RANK</span>() <span class="kw">OVER</span> (<br>    <span class="kw">PARTITION BY</span> department<br>    <span class="kw">ORDER BY</span> salary <span class="kw">DESC</span><br>  ) <span class="kw">AS</span> dept_rank<br><span class="kw">FROM</span> employees;</div><p>GROUP BY collapses rows into summaries. A window function adds a calculation while retaining each input row.</p></article>
+  <article class="card c5"><div class="label">WINDOW TOOLKIT</div><h2>Common functions</h2><p><b>ROW_NUMBER()</b> — unique sequence within a window.</p><p><b>RANK()</b> — ties share rank; gaps follow.</p><p><b>DENSE_RANK()</b> — ties share rank; no gaps.</p><p><b>LAG / LEAD</b> — access previous / next row value.</p><p><b>SUM() OVER</b> — running or partition total.</p></article>
+  <article class="card c6"><div class="label">TRANSACTIONS</div><h2>Keep a set of changes together</h2><div class="code"><span class="kw">BEGIN</span>;<br><span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance - 100<br><span class="kw">WHERE</span> account_id = 1;<br><span class="kw">UPDATE</span> accounts <span class="kw">SET</span> balance = balance + 100<br><span class="kw">WHERE</span> account_id = 2;<br><span class="kw">COMMIT</span>; <span class="comment">-- or ROLLBACK</span></div><p>Exact transaction syntax and autocommit behaviour depend on the database/client.</p></article>
+  <article class="card c6"><div class="label">ACID</div><h2>Four transaction guarantees</h2><p><b>Atomicity</b> — all or nothing.</p><p><b>Consistency</b> — constraints remain satisfied.</p><p><b>Isolation</b> — concurrent transactions are controlled.</p><p><b>Durability</b> — committed changes persist.</p></article>
+  <article class="card c6"><div class="label">VIEWS</div><h2>Save a query as a reusable view</h2><div class="code"><span class="kw">CREATE VIEW</span> active_customers <span class="kw">AS</span><br><span class="kw">SELECT</span> * <span class="kw">FROM</span> customers<br><span class="kw">WHERE</span> active = <span class="kw">TRUE</span>;</div><p>A regular view stores a query definition, not necessarily the result data. A materialized view stores results and needs refresh management (where supported).</p></article>
+  <article class="card c6"><div class="label">QUERY PERFORMANCE</div><h2>Make the database do less work</h2><div class="list"><div class="list-item"><div class="num">1</div><div><b>Inspect the plan</b><span>Use EXPLAIN (and ANALYZE where safe/available).</span></div></div><div class="list-item"><div class="num">2</div><div><b>Index thoughtfully</b><span>Index useful filter and join columns; avoid index overload.</span></div></div><div class="list-item"><div class="num">3</div><div><b>Return what you need</b><span>Select required columns, not every column by habit.</span></div></div><div class="list-item"><div class="num">4</div><div><b>Measure</b><span>Use real plans and data; don't guess from query appearance.</span></div></div></div></article>
+ </div>
+</section>
+
+
+<section class="page" id="practical">
+ <div class="page-head"><div><div class="eyebrow">10 / Practical SQL · Interview preparation</div><h1>SQL Interview Queries</h1><p>Work with a small sample database, then solve realistic exam and interview-style questions. Every answer is written against the tables shown below.</p></div><div class="head-count">DATASET<br><b style="color:var(--lime);font-size:25px">4 tables</b></div></div>
+ <article class="card c12">
+  <div class="label">SCENARIO</div><h2>Online store database</h2>
+  <p>A small e-commerce application tracks customers, products and orders. The examples use PostgreSQL-compatible SQL. IDs connect the tables: <code>orders.customer_id → customers.customer_id</code> and <code>orders.product_id → products.product_id</code>.</p>
+  <div class="callout">Assumption: each order row represents one product line, and <code>quantity × unit_price</code> gives that line's total. The sample data is intentionally small so you can trace each result manually.</div>
+ </article>
+ <div class="grid">
+  <article class="card c12"><div class="label">TABLE 01</div><h2>customers</h2><p>One row per customer.</p><div style="overflow-x:auto"><table><thead><tr><th>customer_id</th><th>customer_name</th><th>city</th><th>signup_date</th></tr></thead><tbody>
+   <tr><td>1</td><td>Aarav</td><td>Nashik</td><td>2025-01-10</td></tr><tr><td>2</td><td>Diya</td><td>Pune</td><td>2025-01-15</td></tr><tr><td>3</td><td>Kabir</td><td>Mumbai</td><td>2025-02-02</td></tr><tr><td>4</td><td>Meera</td><td>Nashik</td><td>2025-02-18</td></tr><tr><td>5</td><td>Ishaan</td><td>Pune</td><td>2025-03-01</td></tr></tbody></table></div></article>
+  <article class="card c12"><div class="label">TABLE 02</div><h2>products</h2><p>One row per product available in the store.</p><div style="overflow-x:auto"><table><thead><tr><th>product_id</th><th>product_name</th><th>category</th><th>price</th></tr></thead><tbody>
+   <tr><td>101</td><td>Keyboard</td><td>Accessories</td><td>1500</td></tr><tr><td>102</td><td>Mouse</td><td>Accessories</td><td>700</td></tr><tr><td>103</td><td>Monitor</td><td>Electronics</td><td>12000</td></tr><tr><td>104</td><td>Headphones</td><td>Electronics</td><td>2500</td></tr><tr><td>105</td><td>Webcam</td><td>Accessories</td><td>2200</td></tr></tbody></table></div></article>
+  <article class="card c12"><div class="label">TABLE 03</div><h2>orders</h2><p>Each row is an order line. A customer or product can appear in multiple rows.</p><div style="overflow-x:auto"><table><thead><tr><th>order_id</th><th>customer_id</th><th>product_id</th><th>quantity</th><th>unit_price</th><th>order_date</th><th>status</th></tr></thead><tbody>
+   <tr><td>5001</td><td>1</td><td>101</td><td>2</td><td>1500</td><td>2025-03-02</td><td>Delivered</td></tr><tr><td>5002</td><td>2</td><td>103</td><td>1</td><td>12000</td><td>2025-03-04</td><td>Delivered</td></tr><tr><td>5003</td><td>1</td><td>102</td><td>1</td><td>700</td><td>2025-03-08</td><td>Pending</td></tr><tr><td>5004</td><td>3</td><td>104</td><td>2</td><td>2500</td><td>2025-03-10</td><td>Delivered</td></tr><tr><td>5005</td><td>4</td><td>105</td><td>1</td><td>2200</td><td>2025-03-12</td><td>Cancelled</td></tr><tr><td>5006</td><td>2</td><td>102</td><td>3</td><td>700</td><td>2025-04-01</td><td>Delivered</td></tr><tr><td>5007</td><td>3</td><td>101</td><td>1</td><td>1500</td><td>2025-04-05</td><td>Pending</td></tr><tr><td>5008</td><td>5</td><td>103</td><td>1</td><td>12000</td><td>2025-04-08</td><td>Delivered</td></tr></tbody></table></div></article>
+  <article class="card c12"><div class="label">TABLE 04 · INTERVIEW DATASET</div><h2>employees</h2><p>Used for salary, department, manager and ranking questions. A NULL manager_id means the employee has no manager recorded.</p><div style="overflow-x:auto"><table><thead><tr><th>employee_id</th><th>employee_name</th><th>department</th><th>manager_id</th><th>salary</th><th>joining_date</th></tr></thead><tbody>
+   <tr><td>201</td><td>Riya</td><td>Engineering</td><td>NULL</td><td>90000</td><td>2021-04-12</td></tr><tr><td>202</td><td>Arjun</td><td>Engineering</td><td>201</td><td>75000</td><td>2022-06-01</td></tr><tr><td>203</td><td>Sana</td><td>Engineering</td><td>201</td><td>75000</td><td>2023-02-15</td></tr><tr><td>204</td><td>Dev</td><td>Sales</td><td>201</td><td>60000</td><td>2022-09-20</td></tr><tr><td>205</td><td>Neha</td><td>Sales</td><td>204</td><td>55000</td><td>2024-01-08</td></tr><tr><td>206</td><td>Omar</td><td>HR</td><td>201</td><td>50000</td><td>2023-07-03</td></tr></tbody></table></div></article>
+ </div>
+ <div class="page-head" style="margin-top:28px"><div><div class="eyebrow">Solve first · reveal when ready</div><h2 style="font-size:25px;margin:5px 0">Interview & exam questions</h2><p>Try writing the query yourself before opening the solution. Results below are based on the sample rows above.</p></div></div>
+ <div class="grid">
+  <article class="card c12"><div class="label">01 · BASIC FILTERING</div><h2>Find all delivered orders.</h2><p>Return every column for orders whose status is Delivered.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT *
+FROM orders
+WHERE status = 'Delivered';</code></pre><p><b>Why:</b> <code>WHERE</code> filters individual rows. This returns order IDs 5001, 5002, 5004, 5006 and 5008.</p></details></article>
+  <article class="card c12"><div class="label">02 · INNER JOIN</div><h2>Show each order with the customer's name.</h2><p>Return order_id, customer_name and order_date.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT o.order_id, c.customer_name, o.order_date
+FROM orders AS o
+INNER JOIN customers AS c
+  ON o.customer_id = c.customer_id
+ORDER BY o.order_id;</code></pre><p><b>Why:</b> The customer ID is the relationship key. INNER JOIN returns only rows with a matching customer.</p></details></article>
+  <article class="card c12"><div class="label">03 · AGGREGATION</div><h2>Calculate total quantity ordered for each product.</h2><p>Show product name and total quantity, including only products that have orders.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT p.product_name, SUM(o.quantity) AS total_quantity
+FROM products AS p
+INNER JOIN orders AS o
+  ON p.product_id = o.product_id
+GROUP BY p.product_id, p.product_name
+ORDER BY total_quantity DESC;</code></pre><p><b>Why:</b> JOIN connects product details to order lines; SUM adds quantities within each product group. Keyboard has 3, Mouse 4, Monitor 2, Headphones 2 and Webcam 1.</p></details></article>
+  <article class="card c12"><div class="label">04 · HAVING</div><h2>Find customers whose total order value exceeds 3,000.</h2><p>Count all statuses for this question. Use quantity × unit_price as the line value.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT c.customer_name,
+       SUM(o.quantity * o.unit_price) AS total_value
+FROM customers AS c
+JOIN orders AS o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.customer_name
+HAVING SUM(o.quantity * o.unit_price) > 3000
+ORDER BY total_value DESC;</code></pre><p><b>Why:</b> HAVING filters grouped totals after aggregation. Aarav totals 3,700; Diya 14,100; Kabir 6,500.</p></details></article>
+  <article class="card c12"><div class="label">05 · LEFT JOIN / ANTI-JOIN</div><h2>Find customers who have never placed an order.</h2><p>Keep customers even when there is no matching order.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT c.customer_id, c.customer_name
+FROM customers AS c
+LEFT JOIN orders AS o
+  ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;</code></pre><p><b>Why:</b> LEFT JOIN preserves every customer. Unmatched order columns become NULL, so the WHERE condition finds customers with no orders. Result: none in this sample dataset.</p></details></article>
+  <article class="card c12"><div class="label">06 · SUBQUERY</div><h2>Find products priced above the average product price.</h2><p>Return product name and price.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT product_name, price
+FROM products
+WHERE price > (
+  SELECT AVG(price) FROM products
+)
+ORDER BY price DESC;</code></pre><p><b>Why:</b> The inner query returns one scalar value (3,780). The outer query compares each product price with it. Result: Monitor.</p></details></article>
+  <article class="card c12"><div class="label">07 · SECOND HIGHEST</div><h2>Find the second-highest distinct product price.</h2><p>A common interview question: handle duplicate prices correctly.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT MAX(price) AS second_highest_price
+FROM products
+WHERE price < (SELECT MAX(price) FROM products);</code></pre><p><b>Why:</b> The subquery finds the highest price (12,000). The outer MAX finds the greatest price below it (2,500). This returns one value even if the highest price is duplicated.</p></details></article>
+  <article class="card c12"><div class="label">08 · DATE GROUPING</div><h2>Calculate monthly revenue from delivered orders.</h2><p>Group by year and month. Revenue is quantity × unit_price.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT DATE_TRUNC('month', order_date) AS order_month,
+       SUM(quantity * unit_price) AS revenue
+FROM orders
+WHERE status = 'Delivered'
+GROUP BY DATE_TRUNC('month', order_date)
+ORDER BY order_month;</code></pre><p><b>Why:</b> Filter delivered rows first, then group by month. PostgreSQL's DATE_TRUNC returns the month boundary. March = 20,000; April = 14,100.</p></details></article>
+  <article class="card c12"><div class="label">09 · WINDOW FUNCTION</div><h2>Rank customers by total delivered spend.</h2><p>Show every customer with their spend and rank, including customers with no delivered orders.</p><details><summary>Show answer & explanation</summary><pre><code>WITH customer_spend AS (
+  SELECT c.customer_id, c.customer_name,
+         COALESCE(SUM(o.quantity * o.unit_price), 0) AS total_spend
+  FROM customers c
+  LEFT JOIN orders o
+    ON c.customer_id = o.customer_id
+   AND o.status = 'Delivered'
+  GROUP BY c.customer_id, c.customer_name
+)
+SELECT customer_name, total_spend,
+       DENSE_RANK() OVER (ORDER BY total_spend DESC) AS spend_rank
+FROM customer_spend
+ORDER BY spend_rank, customer_name;</code></pre><p><b>Why:</b> The CTE calculates one total per customer. The LEFT JOIN keeps customers with no delivered orders; COALESCE converts their NULL total to zero. DENSE_RANK gives tied totals the same rank without gaps.</p></details></article>
+  <article class="card c12"><div class="label">10 · CONDITIONAL AGGREGATION</div><h2>Count delivered and pending orders per customer.</h2><p>Return one row per customer, with separate counts for each status.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT c.customer_name,
+       SUM(CASE WHEN o.status = 'Delivered' THEN 1 ELSE 0 END) AS delivered_count,
+       SUM(CASE WHEN o.status = 'Pending' THEN 1 ELSE 0 END) AS pending_count
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.customer_name
+ORDER BY c.customer_name;</code></pre><p><b>Why:</b> CASE assigns 1 to matching rows and 0 otherwise; SUM counts each category. LEFT JOIN ensures customers with no orders would still appear with zero counts.</p></details></article>
+  <article class="card c12"><div class="label">11 · SECOND-HIGHEST SALARY</div><h2>Find the second-highest distinct salary.</h2><p>Use the employees table. The query must handle tied salaries correctly.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);</code></pre><p><b>Why:</b> The inner query finds 90,000. The outer query finds the largest salary below it: 75,000. MAX returns one value even when multiple employees share that salary.</p></details></article>
+  <article class="card c12"><div class="label">12 · DEPARTMENT SUMMARY</div><h2>Show employee count and average salary for each department.</h2><p>Sort departments by average salary from highest to lowest.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT department,
+       COUNT(*) AS employee_count,
+       ROUND(AVG(salary), 2) AS average_salary
+FROM employees
+GROUP BY department
+ORDER BY average_salary DESC;</code></pre><p><b>Why:</b> GROUP BY creates one group per department. COUNT counts employees and AVG calculates the mean salary within each group.</p></details></article>
+  <article class="card c12"><div class="label">13 · SELF JOIN</div><h2>Display each employee with their manager's name.</h2><p>Include employees who do not have a manager.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT e.employee_name,
+       m.employee_name AS manager_name
+FROM employees AS e
+LEFT JOIN employees AS m
+  ON e.manager_id = m.employee_id
+ORDER BY e.employee_id;</code></pre><p><b>Why:</b> The employees table is joined to itself using aliases. LEFT JOIN preserves Riya even though her manager_id is NULL.</p></details></article>
+  <article class="card c12"><div class="label">14 · WINDOW FUNCTION / RANK</div><h2>Rank employees by salary within each department.</h2><p>Show employee, department, salary and rank. Tied salaries should share a rank.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT employee_name, department, salary,
+       DENSE_RANK() OVER (
+         PARTITION BY department
+         ORDER BY salary DESC
+       ) AS salary_rank
+FROM employees
+ORDER BY department, salary_rank;</code></pre><p><b>Why:</b> PARTITION BY restarts ranking for each department. DENSE_RANK gives equal salaries the same rank without leaving gaps.</p></details></article>
+  <article class="card c12"><div class="label">15 · DATE FILTER</div><h2>Find employees who joined during 2023.</h2><p>Return employee name and joining date. Use a date range rather than extracting the year from every row.</p><details><summary>Show answer & explanation</summary><pre><code>SELECT employee_name, joining_date
+FROM employees
+WHERE joining_date &gt;= DATE '2023-01-01'
+  AND joining_date &lt; DATE '2024-01-01'
+ORDER BY joining_date;</code></pre><p><b>Why:</b> The inclusive start and exclusive end include every date in 2023. This range style also works well when the column is a timestamp.</p></details></article>
+ </div>
+ <article class="card c12" style="margin-top:18px"><div class="label">INTERVIEW APPROACH</div><h2>How to solve SQL questions systematically</h2><div class="two-col"><div class="mini"><b>1. Identify the output</b><p>Which columns and one-row-per-what does the question require?</p></div><div class="mini"><b>2. Identify table relationships</b><p>Find primary/foreign keys and decide which rows must be preserved.</p></div><div class="mini"><b>3. Apply filters at the right stage</b><p>WHERE filters rows; HAVING filters groups; ON defines join matching.</p></div><div class="mini"><b>4. Validate the result</b><p>Check duplicates, NULLs, ties, and edge cases against the sample data.</p></div></div></article>
+</section>
+<div class="footer"><span>SQL ATLAS · A practical concept-by-concept study guide</span><span>SQL dialects differ: check your database's documentation for exact syntax.</span></div>
+</main></div>
+<script>
+const titles={overview:"Overview",basics:"SQL Basics",filter:"Filtering & Sorting",joins:"Joins",aggregate:"Grouping & Aggregates",subqueries:"Subqueries & CTEs",modify:"Changing Data",design:"Database Design",advanced:"Advanced SQL",practical:"SQL Interview Queries"};
+const nav=[...document.querySelectorAll('#nav button')],pages=[...document.querySelectorAll('.page')],crumb=document.getElementById('crumb');
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(b=>b.classList.toggle('active',b.dataset.page===id));crumb.textContent=titles[id];document.getElementById('search').value='';filterCards('');window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function filterCards(q){const page=document.querySelector('.page.active');page.querySelectorAll('.card').forEach(c=>{c.style.display=(!q||c.innerText.toLowerCase().includes(q))?'':'none';});}
+document.getElementById('search').addEventListener('input',e=>filterCards(e.target.value.toLowerCase().trim()));
+// Add one-click copy controls to SQL answer snippets.
+document.querySelectorAll('details pre').forEach(pre=>{
+  const btn=document.createElement('button'); btn.type='button'; btn.className='sql-copy'; btn.textContent='Copy SQL';
+  btn.addEventListener('click',async()=>{
+    const sql=pre.innerText;
+    try{await navigator.clipboard.writeText(sql);btn.textContent='Copied!';}
+    catch(err){btn.textContent='Select & copy';const range=document.createRange();range.selectNodeContents(pre);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}
+    setTimeout(()=>btn.textContent='Copy SQL',1600);
+  });
+  pre.parentNode.insertBefore(btn,pre);
+});
+</script></body></html>

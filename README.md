@@ -52,18 +52,10 @@ The technology stack may vary depending on the individual project.
 ConceptCraft/
 │
 ├── SQL-Atlas/
-│   ├── index.html
-│   ├── style.css
-│   ├── script.js
+│   ├── sql_atlas.html
 │   └── README.md
 │
-├── Python-Atlas/
-│
-├── DBMS-Atlas/
-│
-├── Statistics-Atlas/
-│
-└── Machine-Learning-Atlas/
+└── next comming soon..
 ```
 
 *The structure is illustrative and may evolve as new projects and technologies are introduced.*
