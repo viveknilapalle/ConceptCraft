@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Decisions &amp; loops | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="active" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="" href="05-collections.html"><span>05</span> Collections</a>
+<a class="" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+
+
+
+<section class="chapter" id="control">
+<div class="chapter-head"><div class="chapter-no">04</div><div><span class="eyebrow">FOUNDATIONS</span><h2>Decisions &amp; loops</h2><p class="chapter-lead">Control flow determines which instructions run and how often they run. These patterns form the logic of most programs.</p></div></div>
+<div class="section-grid">
+<article class="note-card span-2"><span class="card-kicker">CONDITIONAL EXECUTION</span><h3><code>if</code>, <code>elif</code>, and <code>else</code></h3><p>A conditional statement selects a path based on whether an expression is truthy. Python checks branches from top to bottom and executes the first matching branch.</p><pre><code>score = 84
+
+if score &gt;= 90:
+    grade = "A"
+elif score &gt;= 80:
+    grade = "B"
+elif score &gt;= 70:
+    grade = "C"
+else:
+    grade = "Needs improvement"
+
+print(grade)  <span class="comment"># B</span></code></pre><div class="warning"><b>Order matters:</b> put more specific or higher thresholds first. If <code>score &gt;= 70</code> came first, a score of 84 would match it and later branches would never be checked.</div></article>
+<article class="note-card"><span class="card-kicker">TRUTHINESS</span><h3>Truthy and falsy values</h3><p>In a condition, Python evaluates an object's truth value. Common falsy values include <code>False</code>, <code>None</code>, numeric zero, and empty strings or collections.</p><pre><code>cart = []
+
+if cart:
+    print("Ready to checkout")
+else:
+    print("Your cart is empty")</code></pre><p>Use truthiness when it makes the code clearer. Use an explicit comparison when the distinction matters, such as <code>quantity == 0</code>.</p></article>
+<article class="note-card"><span class="card-kicker">FOR LOOP</span><h3>Iterate over an iterable</h3><p>A <code>for</code> loop retrieves each item from an iterable, one at a time. Use it when you want to process each item in a sequence or other iterable.</p><pre><code>scores = [72, 88, 91]
+
+for score in scores:
+    print(score)
+
+for index, score in enumerate(scores, start=1):
+    print(f"Student {index}: {score}")</code></pre><p><code>enumerate()</code> gives both the current index and value without manually maintaining a counter.</p></article>
+<article class="note-card"><span class="card-kicker">RANGE</span><h3>Generate a sequence of integers</h3><pre><code>for number in range(1, 5):
+    print(number)
+
+<span class="comment"># 1, 2, 3, 4</span></code></pre><p><code>range(start, stop, step)</code> represents an arithmetic progression. The stop value is excluded. <code>range(5)</code> produces 0 through 4.</p></article>
+<article class="note-card span-2"><span class="card-kicker">WHILE LOOP</span><h3>Repeat while a condition remains true</h3><p>A <code>while</code> loop checks its condition before each iteration. It is useful when the number of repetitions is not known in advance, such as retrying input until it is valid.</p><pre><code>attempts = 0
+
+while attempts &lt; 3:
+    attempts += 1
+    print(f"Attempt {attempts}")</code></pre><div class="callout"><b>Prevent infinite loops:</b> make sure something inside the loop can eventually make the condition false. If the loop condition never changes, the loop may run forever.</div></article>
+<article class="note-card"><span class="card-kicker">LOOP CONTROL</span><h3><code>break</code>, <code>continue</code>, <code>pass</code></h3><ul class="clean-list"><li><b><code>break</code></b> exits the nearest enclosing loop.</li><li><b><code>continue</code></b> skips the rest of the current iteration.</li><li><b><code>pass</code></b> is a no-operation placeholder; execution continues normally.</li></ul><pre><code>for number in range(1, 6):
+    if number == 2:
+        continue
+    if number == 5:
+        break
+    print(number)
+
+<span class="comment"># 1, 3, 4</span></code></pre></article>
+<article class="note-card"><span class="card-kicker">REUSABLE PATTERN</span><h3>Accumulator and counter</h3><p>An <b>accumulator</b> stores a running result, such as a sum. A <b>counter</b> tracks how many times an event occurs.</p><pre><code>prices = [120, 80, 50]
+total = 0
+
+for price in prices:
+    total += price
+
+print(total)  <span class="comment"># 250</span></code></pre><p>Initialise the accumulator before the loop, then update it during each iteration.</p></article>
+</div>
+<div class="practice-panel"><div><span class="card-kicker">PRACTICE PROMPTS</span><h3>Trace the flow</h3></div><ol><li>Build a number-guessing loop that stops when the correct number is entered.</li><li>Print all even numbers from 1 to 50 and count how many there are.</li><li>Given a list of marks, count passes and calculate the class average.</li><li>Explain when a <code>for</code> loop is a better choice than a <code>while</code> loop.</li></ol></div>
+</section>
+
+
+
+
+
+
+
+
+</main>
+</div>
+
+</body>
+</html>

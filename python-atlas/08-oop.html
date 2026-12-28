@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Object-oriented programming | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="" href="05-collections.html"><span>05</span> Collections</a>
+<a class="" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="active" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+
+
+
+
+
+
+
+<section class="chapter" id="oop">
+<div class="chapter-head"><div class="chapter-no">08</div><div><span class="eyebrow">CORE PYTHON</span><h2>Object-oriented programming</h2><p class="chapter-lead">OOP groups related data and behaviour into objects. Use it when a program benefits from modelling entities with state and actions.</p></div></div>
+<div class="section-grid">
+<article class="note-card"><span class="card-kicker">KEY DEFINITIONS</span><h3>Class, object &amp; instance</h3><dl class="definitions"><dt>Class</dt><dd>A blueprint that defines the attributes and methods its instances can have.</dd><dt>Object</dt><dd>A value created in a program; an instance of a class is an object.</dd><dt>Attribute</dt><dd>Data associated with an object or class.</dd><dt>Method</dt><dd>A function defined inside a class.</dd><dt>Constructor pattern</dt><dd><code>__init__()</code> initialises a newly created instance.</dd><dt><code>self</code></dt><dd>Conventionally names the current instance passed to an instance method.</dd></dl></article>
+<article class="note-card"><span class="card-kicker">CLASS EXAMPLE</span><h3>Model a student</h3><pre><code>class Student:
+    school = "Bright Path"
+
+    def __init__(self, name, scores):
+        self.name = name
+        self.scores = scores
+
+    def average(self):
+        return sum(self.scores) / len(self.scores)
+
+student = Student("Aarav", [78, 85, 92])
+print(student.name)
+print(student.average())</code></pre><p><code>school</code> is a class attribute shared through the class. <code>name</code> and <code>scores</code> are instance attributes stored separately on each student object.</p></article>
+<article class="note-card"><span class="card-kicker">FOUR COMMON OOP IDEAS</span><h3>Principles to recognise</h3><dl class="definitions"><dt>Encapsulation</dt><dd>Bundling data and the methods that operate on it, while controlling how state is accessed or changed.</dd><dt>Abstraction</dt><dd>Exposing essential operations while hiding unnecessary implementation details.</dd><dt>Inheritance</dt><dd>Creating a class based on another class to reuse or specialise behaviour.</dd><dt>Polymorphism</dt><dd>Using a common interface with different implementations for different object types.</dd></dl></article>
+<article class="note-card"><span class="card-kicker">INHERITANCE</span><h3>Extend an existing class</h3><pre><code>class Person:
+    def __init__(self, name):
+        self.name = name
+
+    def introduce(self):
+        return f"My name is {self.name}."
+
+class Student(Person):
+    def __init__(self, name, course):
+        super().__init__(name)
+        self.course = course</code></pre><p><code>super()</code> provides access to methods from the parent class according to Python's method resolution order.</p></article>
+<article class="note-card span-2"><span class="card-kicker">WHEN TO USE OOP</span><h3>Choose the simplest structure that fits</h3><div class="code-pair"><div><label>FUNCTIONS MAY BE ENOUGH</label><p>A short script that converts temperatures or calculates an average usually does not need a class.</p><pre><code>def celsius_to_fahrenheit(c):
+    return (c * 9 / 5) + 32</code></pre></div><div><label>A CLASS MAY HELP</label><p>A bank account has state (balance) and related actions (deposit, withdraw, inspect balance).</p><pre><code>class Account:
+    def __init__(self, balance=0):
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount</code></pre></div></div><div class="callout"><b>Rule of thumb:</b> start with functions. Introduce a class when related data and operations naturally belong together or when you need multiple independent instances.</div></article>
+</div>
+<div class="practice-panel"><div><span class="card-kicker">PRACTICE PROMPTS</span><h3>Model a small real-world object</h3></div><ol><li>Create a <code>Book</code> class with title, author, and availability attributes.</li><li>Add a method that marks a book as borrowed and prevents borrowing it twice.</li><li>Create a parent <code>Employee</code> class and a specialised <code>Manager</code> class.</li><li>Explain why <code>self</code> is required in an instance method definition.</li></ol></div>
+</section>
+
+
+
+
+</main>
+</div>
+
+</body>
+</html>

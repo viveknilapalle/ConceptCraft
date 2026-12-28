@@ -15,7 +15,7 @@ The idea is to combine two things: strengthening my understanding of technical t
 | Project | Description | Status | Live Website |
 |---|---|---|---|
 | **SQL Atlas** | An interactive SQL learning dashboard covering fundamentals, queries, joins, aggregation, subqueries, database design, advanced SQL, and interview practice. | Available | [Open SQL Atlas](https://viveknilapalle.github.io/ConceptCraft/SQL-atlas/) |
-| **Python Atlas** | A subject-focused resource for Python programming concepts, examples, and revision. | Planned | Coming soon |
+| **Python Atlas** | A subject-focused resource for Python programming concepts, examples, and revision. | Available | [open Python atlas ](https://viveknilapalle.github.io/ConceptCraft/python-atlas/) |
 | **DBMS Atlas** | A learning resource for database management concepts, data models, normalization, and transactions. | Planned | Coming soon |
 | **Statistics Atlas** | An interactive resource for statistics, probability, distributions, and data analysis. | Planned | Coming soon |
 | **Machine Learning Atlas** | A learning resource for machine learning concepts, algorithms, and model evaluation. | Planned | Coming soon |
@@ -78,6 +78,7 @@ ConceptCraft is hosted using **GitHub Pages**.
 
 - **Main collection:** [https://viveknilapalle.github.io/ConceptCraft/](https://viveknilapalle.github.io/ConceptCraft/)
 - **SQL Atlas:** [https://viveknilapalle.github.io/ConceptCraft/SQL-atlas/](https://viveknilapalle.github.io/ConceptCraft/SQL-atlas/)
+- **Python Atlas:** [https://viveknilapalle.github.io/ConceptCraft/python-atlas/](https://viveknilapalle.github.io/ConceptCraft/python-atlas/)
 
 ### GitHub Pages configuration
 

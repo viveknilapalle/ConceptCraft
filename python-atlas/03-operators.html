@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Operators, strings &amp; input/output | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="active" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="" href="05-collections.html"><span>05</span> Collections</a>
+<a class="" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+
+
+<section class="chapter" id="operators">
+<div class="chapter-head"><div class="chapter-no">03</div><div><span class="eyebrow">FOUNDATIONS</span><h2>Operators, strings &amp; input/output</h2><p class="chapter-lead">Build expressions, compare values, format text, and safely convert information entered by a user.</p></div></div>
+<div class="section-grid">
+<article class="note-card span-2"><span class="card-kicker">ARITHMETIC OPERATORS</span><h3>Perform calculations</h3><div class="table-wrap"><table><thead><tr><th>Operator</th><th>Meaning</th><th>Example</th><th>Result</th></tr></thead><tbody><tr><td><code>+</code></td><td>Addition</td><td><code>9 + 4</code></td><td>13</td></tr><tr><td><code>-</code></td><td>Subtraction</td><td><code>9 - 4</code></td><td>5</td></tr><tr><td><code>*</code></td><td>Multiplication</td><td><code>9 * 4</code></td><td>36</td></tr><tr><td><code>/</code></td><td>True division</td><td><code>9 / 4</code></td><td>2.25</td></tr><tr><td><code>//</code></td><td>Floor division</td><td><code>9 // 4</code></td><td>2</td></tr><tr><td><code>%</code></td><td>Remainder / modulo</td><td><code>9 % 4</code></td><td>1</td></tr><tr><td><code>**</code></td><td>Exponentiation</td><td><code>9 ** 2</code></td><td>81</td></tr></tbody></table></div><div class="callout"><b>Practical pattern:</b> use <code>number % 2 == 0</code> to check whether an integer is even. The modulo operator gives the remainder after division.</div></article>
+<article class="note-card"><span class="card-kicker">COMPARISON</span><h3>Produce Boolean values</h3><p>Comparison operators evaluate to <code>True</code> or <code>False</code>.</p><pre><code>score = 76
+print(score &gt;= 40)
+print(score == 100)
+print(score != 0)</code></pre><p>Common operators: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>.</p></article>
+<article class="note-card"><span class="card-kicker">LOGICAL OPERATORS</span><h3>Combine conditions</h3><pre><code>age = 22
+has_id = True
+
+eligible = age &gt;= 18 and has_id
+print(eligible)
+
+print(age &lt; 18 or age &gt; 60)
+print(not has_id)</code></pre><ul class="clean-list"><li><code>and</code>: both conditions must be true.</li><li><code>or</code>: at least one condition must be true.</li><li><code>not</code>: reverses the truth value.</li></ul></article>
+<article class="note-card span-2"><span class="card-kicker">STRINGS</span><h3>Text is an immutable sequence</h3><p>A <b>string</b> is an immutable sequence of Unicode characters. It supports indexing, slicing, iteration, concatenation, and many useful methods.</p><pre><code>language = "Python"
+print(language[0])      <span class="comment"># P</span>
+print(language[-1])     <span class="comment"># n</span>
+print(language[0:3])    <span class="comment"># Pyt</span>
+print(language[::2])    <span class="comment"># Pto</span>
+print(len(language))    <span class="comment"># 6</span></code></pre><p><b>Slicing syntax:</b> <code>sequence[start:stop:step]</code>. The start index is included; the stop index is excluded. Negative indexes count from the end.</p></article>
+<article class="note-card"><span class="card-kicker">STRING TOOLKIT</span><h3>Methods you will use often</h3><dl class="definitions"><dt><code>.strip()</code></dt><dd>Removes whitespace from both ends.</dd><dt><code>.lower()</code> / <code>.upper()</code></dt><dd>Changes letter case in the returned string.</dd><dt><code>.replace(a, b)</code></dt><dd>Replaces occurrences of one substring with another.</dd><dt><code>.split(sep)</code></dt><dd>Splits a string into a list.</dd><dt><code>sep.join(items)</code></dt><dd>Joins strings using a separator.</dd><dt><code>.startswith(x)</code></dt><dd>Checks whether a string begins with a prefix.</dd></dl></article>
+<article class="note-card"><span class="card-kicker">FORMATTING</span><h3>Prefer f-strings</h3><pre><code>name = "Meera"
+score = 87.456
+
+print(f"{name} scored {score:.2f}")
+print(f"Score: {score:.1f}%")</code></pre><p>F-strings insert expressions inside braces. Format specifications such as <code>:.2f</code> display a number to two decimal places.</p></article>
+<article class="note-card span-2"><span class="card-kicker">INPUT &amp; OUTPUT</span><h3>Input arrives as a string</h3><pre><code>name = input("Enter your name: ")
+score_text = input("Enter your score: ")
+
+score = float(score_text)
+print(f"{name}, your score is {score:.1f}.")</code></pre><p><code>input()</code> displays an optional prompt and returns the entered text as a string. Convert it before performing numeric calculations.</p><div class="warning"><b>Common error:</b> <code>"5" + 2</code> raises <code>TypeError</code>. Python does not automatically interpret the text <code>"5"</code> as the number <code>5</code>.</div></article>
+</div>
+<div class="practice-panel"><div><span class="card-kicker">PRACTICE PROMPTS</span><h3>Make expressions useful</h3></div><ol><li>Write a program that calculates the total price of items and applies an 8% discount.</li><li>Accept a full name with extra spaces and display it in title case.</li><li>Convert seconds into minutes and remaining seconds using <code>//</code> and <code>%</code>.</li><li>Predict the output of <code>2 + 3 * 4 ** 2</code>. Then use parentheses to change the order.</li></ol></div>
+</section>
+
+
+
+
+
+
+
+
+
+</main>
+</div>
+
+</body>
+</html>

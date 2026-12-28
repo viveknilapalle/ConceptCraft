@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Common mistakes &amp; revision sheet | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="" href="05-collections.html"><span>05</span> Collections</a>
+<a class="" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="active" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="chapter" id="revision">
+<div class="chapter-head"><div class="chapter-no">11</div><div><span class="eyebrow">APPLY &amp; REVISE</span><h2>Common mistakes &amp; revision sheet</h2><p class="chapter-lead">Most bugs are not caused by complicated algorithms. They often come from small misunderstandings about types, references, boundaries, and program flow.</p></div></div>
+<div class="mistake-grid">
+<article class="mistake"><span class="mistake-tag">01 · DEFAULT ARGUMENTS</span><h3>Using a mutable default value</h3><p>Default values are evaluated once when the function is defined. A shared list can accidentally retain values between calls.</p><pre><code><span class="comment"># Avoid</span>
+def add_item(item, items=[]):
+    items.append(item)
+    return items
+
+<span class="comment"># Better</span>
+def add_item(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items</code></pre></article>
+<article class="mistake"><span class="mistake-tag">02 · COMPARISON</span><h3>Confusing <code>=</code> and <code>==</code></h3><p><code>=</code> assigns a value to a name. <code>==</code> compares two values. Use the comparison operator in conditions.</p><pre><code>if score == 70:
+    print("Exactly 70")</code></pre></article>
+<article class="mistake"><span class="mistake-tag">03 · COLLECTIONS</span><h3>Changing a list while iterating over it</h3><p>Removing items shifts later positions and can cause elements to be skipped. Build a new filtered list instead.</p><pre><code>scores = [65, 72, 68, 90]
+passing = [s for s in scores if s &gt;= 70]</code></pre></article>
+<article class="mistake"><span class="mistake-tag">04 · INPUT</span><h3>Forgetting that input is text</h3><p><code>input()</code> returns a string. Convert it before numeric operations and handle invalid values.</p><pre><code>age_text = input("Age: ")
+age = int(age_text)
+print(age + 1)</code></pre></article>
+<article class="mistake"><span class="mistake-tag">05 · BOUNDARIES</span><h3>Off-by-one errors with <code>range()</code></h3><p>The stop value is excluded. <code>range(1, 5)</code> produces 1, 2, 3, and 4—not 5.</p><pre><code>print(list(range(1, 5)))
+<span class="comment"># [1, 2, 3, 4]</span></code></pre></article>
+<article class="mistake"><span class="mistake-tag">06 · EXCEPTIONS</span><h3>Catching every exception</h3><p>A broad catch can hide programming errors. Catch the specific error you expect and avoid silently continuing with invalid data.</p><pre><code>try:
+    score = float(raw_score)
+except ValueError:
+    print("Enter a numeric score.")</code></pre></article>
+<article class="mistake"><span class="mistake-tag">07 · MUTABILITY</span><h3>Assuming assignment makes a copy</h3><p>Assignment binds another name to the same object. Use a copy when you need an independent outer collection.</p><pre><code>original = [1, 2]
+reference = original
+copied = original.copy()
+
+reference.append(3)
+print(original)  <span class="comment"># [1, 2, 3]</span>
+print(copied)    <span class="comment"># [1, 2]</span></code></pre></article>
+<article class="mistake"><span class="mistake-tag">08 · FILES</span><h3>Opening a file in write mode by mistake</h3><p><code>"w"</code> replaces existing content. Choose <code>"a"</code> to append or <code>"r"</code> to read.</p></article>
+</div>
+<article class="note-card full-card revision-card">
+<span class="card-kicker">QUICK REFERENCE</span><h3>Python syntax at a glance</h3>
+<div class="revision-columns">
+<div><h4>Core types</h4><p><code>int</code> whole number<br/><code>float</code> decimal number<br/><code>str</code> text<br/><code>bool</code> True / False<br/><code>None</code> no value<br/><code>list</code> mutable sequence<br/><code>tuple</code> immutable sequence<br/><code>set</code> unique elements<br/><code>dict</code> key-value mapping</p></div>
+<div><h4>Operators</h4><p><code>+ - * /</code> arithmetic<br/><code>//</code> floor division<br/><code>%</code> remainder<br/><code>**</code> power<br/><code>== != &gt; &lt;</code> comparisons<br/><code>and or not</code> logic<br/><code>in</code> membership<br/><code>is</code> identity</p></div>
+<div><h4>Useful built-ins</h4><p><code>len(x)</code> length<br/><code>type(x)</code> type<br/><code>range(n)</code> integer sequence<br/><code>enumerate(x)</code> index + value<br/><code>zip(a, b)</code> pair iterables<br/><code>sum(x)</code> total<br/><code>min(x)</code> / <code>max(x)</code><br/><code>sorted(x)</code> sorted new list</p></div>
+<div><h4>Common methods</h4><p><code>list.append(x)</code><br/><code>list.extend(x)</code><br/><code>list.pop()</code><br/><code>dict.get(k, default)</code><br/><code>dict.items()</code><br/><code>str.strip()</code><br/><code>str.split()</code><br/><code>separator.join(items)</code></p></div>
+</div>
+</article>
+<article class="note-card full-card">
+<span class="card-kicker">DEBUGGING METHOD</span><h3>A calm process for finding bugs</h3>
+<div class="debug-steps"><div><b>01</b><span><strong>Read the traceback</strong><small>Start with the final exception line, then locate the relevant line in your code.</small></span></div><div><b>02</b><span><strong>Inspect the values</strong><small>Print the value and its type: <code>print(value, type(value))</code>.</small></span></div><div><b>03</b><span><strong>Reproduce the smallest failure</strong><small>Reduce the input until the issue can be explained in a few lines.</small></span></div><div><b>04</b><span><strong>Check assumptions</strong><small>Verify types, empty collections, boundaries, file paths, and whether a value can be missing.</small></span></div><div><b>05</b><span><strong>Retest nearby cases</strong><small>Test a normal case, an edge case, and an invalid case after making a fix.</small></span></div></div>
+</article>
+</section>
+
+</main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Worked examples &amp; mini project | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="" href="05-collections.html"><span>05</span> Collections</a>
+<a class="" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="active" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+
+
+
+
+
+
+
+
+<section class="chapter" id="practice">
+<div class="chapter-head"><div class="chapter-no">09</div><div><span class="eyebrow">APPLY &amp; BUILD</span><h2>Worked examples &amp; mini project</h2><p class="chapter-lead">The goal is not to memorise isolated syntax. It is to combine small concepts into readable programs that solve a complete task.</p></div></div>
+<article class="note-card full-card"><span class="card-kicker">WALKTHROUGH 01</span><h3>Grade calculator</h3><p>Separate the calculation from the display. This makes the function reusable with different students and datasets.</p><pre><code>def grade_report(name, scores):
+    if not scores:
+        return f"{name}: no scores available"
+
+    average = sum(scores) / len(scores)
+
+    if average &gt;= 90:
+        grade = "A"
+    elif average &gt;= 80:
+        grade = "B"
+    elif average &gt;= 70:
+        grade = "C"
+    else:
+        grade = "Needs practice"
+
+    return f"{name}: {average:.1f}% — Grade {grade}"
+
+print(grade_report("Aarav", [78, 85, 92]))
+print(grade_report("Kabir", [65, 72, 68]))</code></pre><div class="output"><span>OUTPUT</span><code>Aarav: 85.0% — Grade B<br/>Kabir: 68.3% — Grade Needs practice</code></div><div class="explain-grid"><div><b>Input</b><p>A student's name and a list of scores.</p></div><div><b>Processing</b><p>Calculate the average, then select a grade using conditions.</p></div><div><b>Output</b><p>A formatted summary string returned to the caller.</p></div></div></article>
+<article class="note-card full-card"><span class="card-kicker">WALKTHROUGH 02</span><h3>Clean and analyse raw scores</h3><p>Real input is not always clean. Convert valid values, skip invalid ones deliberately, and calculate only after validating the result.</p><pre><code>raw_scores = ["78", "85", "absent", "92"]
+valid_scores = []
+
+for raw in raw_scores:
+    try:
+        score = float(raw)
+    except ValueError:
+        print(f"Skipping invalid value: {raw}")
+        continue
+
+    valid_scores.append(score)
+
+if valid_scores:
+    average = sum(valid_scores) / len(valid_scores)
+    print("Valid scores:", valid_scores)
+    print("Average:", average)
+else:
+    print("No valid scores found.")</code></pre><div class="output"><span>OUTPUT</span><code>Skipping invalid value: absent<br/>Valid scores: [78.0, 85.0, 92.0]<br/>Average: 85.0</code></div></article>
+<article class="note-card full-card"><span class="card-kicker">MINI PROJECT</span><h3>Student performance report</h3><p><b>Objective:</b> take a small dataset of students, calculate each average, assign a status, and identify the top performer. This combines lists, dictionaries, loops, functions, conditionals, comprehensions, and formatted output.</p><pre><code>students = [
+    {"name": "Aarav", "scores": [78, 85, 92]},
+    {"name": "Diya", "scores": [88, 91, 79]},
+    {"name": "Kabir", "scores": [65, 72, 68]},
+    {"name": "Meera", "scores": [95, 89, 94]},
+]
+
+def average(scores):
+    if not scores:
+        return 0
+    return sum(scores) / len(scores)
+
+def status(avg, pass_mark=70):
+    return "Pass" if avg &gt;= pass_mark else "Review"
+
+results = []
+
+for student in students:
+    avg = average(student["scores"])
+    results.append({
+        "name": student["name"],
+        "average": round(avg, 2),
+        "status": status(avg),
+    })
+
+class_average = average([row["average"] for row in results])
+top_student = max(results, key=lambda row: row["average"])
+
+print(f"{'Student':&lt;8} {'Average':&gt;8} {'Status':&gt;8}")
+print("-" * 28)
+
+for row in results:
+    print(f"{row['name']:&lt;8} {row['average']:&gt;8.2f} {row['status']:&gt;8}")
+
+print("-" * 28)
+print(f"Class average: {class_average:.2f}")
+print(f"Top student: {top_student['name']}")</code></pre><div class="output"><span>OUTPUT</span><code>Student   Average   Status<br/>----------------------------<br/>Aarav       85.00     Pass<br/>Diya        86.00     Pass<br/>Kabir       68.33   Review<br/>Meera       92.67     Pass<br/>----------------------------<br/>Class average: 83.00<br/>Top student: Meera</code></div><div class="callout"><b>How to improve this project:</b> validate that every score is between 0 and 100, handle students with empty score lists, load the records from a CSV file, sort the report by average, and write the final report to a file.</div></article>
+<div class="practice-panel"><div><span class="card-kicker">EXTENSION TASKS</span><h3>Take the project further</h3></div><ol><li>Add a letter-grade field to each student's result.</li><li>Print students whose average is below the class average.</li><li>Allow the user to enter a new student and their scores.</li><li>Save the report as a CSV file using Python's <code>csv</code> module.</li><li>Split the program into separate modules for data input, calculations, and report generation.</li></ol></div>
+</section>
+
+
+
+</main>
+</div>
+
+</body>
+</html>

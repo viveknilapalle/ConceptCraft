@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Python &amp; your development environment | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="active" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="" href="05-collections.html"><span>05</span> Collections</a>
+<a class="" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+<section class="chapter" id="start">
+<div class="chapter-head"><div class="chapter-no">01</div><div><span class="eyebrow">FOUNDATIONS</span><h2>Python &amp; your development environment</h2><p class="chapter-lead">Start with what Python is, how a program is executed, and how to run code consistently on your machine.</p></div></div>
+<div class="section-grid">
+<article class="note-card span-2"><span class="card-kicker">CORE IDEA</span><h3>What is Python?</h3><p><b>Python</b> is a high-level, general-purpose programming language known for readable syntax and a large standard library. It is commonly used in automation, web development, data analysis, machine learning, scripting, and backend services.</p><p>High-level means the language provides abstractions that let you focus on the problem rather than manually managing low-level machine details. General-purpose means it is not limited to one category of application.</p><div class="callout"><b>Useful mental model</b><br/>A program is a set of instructions that transforms input into output. Python gives you readable building blocks—values, conditions, loops, functions, and objects—to express those instructions.</div></article>
+<article class="note-card"><span class="card-kicker">TERMINOLOGY</span><h3>Important definitions</h3><dl class="definitions"><dt>Source code</dt><dd>Human-readable instructions written in a programming language.</dd><dt>Interpreter</dt><dd>The Python runtime that executes your program.</dd><dt>Script</dt><dd>A file containing Python code, conventionally saved with a <code>.py</code> extension.</dd><dt>Terminal</dt><dd>A text-based interface for running commands and programs.</dd></dl></article>
+<article class="note-card"><span class="card-kicker">SETUP</span><h3>Verify your installation</h3><p>Install a current Python 3 release. On Windows, enable the option to add Python to PATH during installation.</p><pre><code><span class="comment"># Windows</span>
+python --version
+
+<span class="comment"># macOS / Linux</span>
+python3 --version</code></pre><p class="small muted">The exact version shown depends on the release installed on your computer.</p></article>
+<article class="note-card span-2"><span class="card-kicker">FIRST PROGRAM</span><h3>Create and run <code>hello.py</code></h3><pre><code><span class="comment"># A comment explains code to a human reader.</span>
+print("Hello, Python!")
+print("I am learning step by step.")</code></pre><div class="output"><span>EXPECTED OUTPUT</span><code>Hello, Python!<br/>I am learning step by step.</code></div><p>Run it from the folder containing the file:</p><pre><code>python hello.py</code></pre><p><b>What happens?</b> Python reads the source file, compiles it to bytecode when needed, and the Python virtual machine executes that bytecode. The implementation details vary, but this is a useful high-level model.</p></article>
+<article class="note-card"><span class="card-kicker">GOOD HABITS</span><h3>Set up a clean workspace</h3><ul class="clean-list"><li>Keep each practice topic in a clearly named <code>.py</code> file.</li><li>Use a project folder instead of saving everything to the desktop.</li><li>Use a virtual environment for project-specific packages.</li><li>Run small examples often instead of writing a large program at once.</li></ul><pre><code>python -m venv .venv</code></pre></article>
+</div>
+<div class="practice-panel"><div><span class="card-kicker">CHECK YOUR UNDERSTANDING</span><h3>Questions to think through</h3></div><ol><li>What is the difference between Python the language and the Python interpreter?</li><li>Why is a <code>.py</code> file called a source file?</li><li>What is the difference between running a command in a terminal and writing that command inside a Python file?</li></ol></div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+</main>
+</div>
+
+</body>
+</html>

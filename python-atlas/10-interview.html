@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Interview concepts &amp; explanation practice | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="" href="05-collections.html"><span>05</span> Collections</a>
+<a class="" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="active" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+
+
+
+
+
+
+
+
+
+<section class="chapter" id="interview">
+<div class="chapter-head"><div class="chapter-no">10</div><div><span class="eyebrow">APPLY &amp; REVISE</span><h2>Interview concepts &amp; explanation practice</h2><p class="chapter-lead">A strong technical answer defines the concept, explains why it matters, and demonstrates it with a short example.</p></div></div>
+<div class="question-list">
+<article class="question"><span>01 · FUNDAMENTALS</span><h3>What is the difference between <code>==</code> and <code>is</code>?</h3><p><code>==</code> compares values for equality. <code>is</code> checks whether two references point to the exact same object.</p><pre><code>a = [1, 2]
+b = [1, 2]
+print(a == b)  <span class="comment"># True</span>
+print(a is b)  <span class="comment"># False</span></code></pre><p class="answer-tip">Use <code>is None</code> to test for <code>None</code>. Do not use <code>is</code> as a replacement for ordinary value equality.</p></article>
+<article class="question"><span>02 · DATA STRUCTURES</span><h3>What is the difference between a list and a tuple?</h3><p>A list is mutable and supports in-place changes. A tuple is immutable and is useful for fixed groups of values. Both preserve order and allow duplicate elements.</p></article>
+<article class="question"><span>03 · FUNCTIONS</span><h3>What is the difference between <code>return</code> and <code>print()</code>?</h3><p><code>print()</code> displays information to the output stream. <code>return</code> sends a value back from a function so the caller can store it, transform it, or pass it to another function.</p></article>
+<article class="question"><span>04 · MEMORY &amp; OBJECTS</span><h3>What is a shallow copy vs a deep copy?</h3><p>A shallow copy creates a new outer container but retains references to nested objects. A deep copy recursively copies nested objects too.</p><pre><code>import copy
+
+original = [[1, 2], [3, 4]]
+shallow = copy.copy(original)
+deep = copy.deepcopy(original)</code></pre></article>
+<article class="question"><span>05 · ITERATION</span><h3>What is an iterable vs an iterator?</h3><p>An iterable can provide an iterator through <code>iter()</code>. An iterator produces values through <code>next()</code> and remembers its position. A list is iterable; <code>iter(a_list)</code> returns an iterator.</p></article>
+<article class="question"><span>06 · FUNCTIONS</span><h3>What are generators and why use them?</h3><p>Generators produce values lazily, one at a time, using <code>yield</code>. They can reduce memory use when processing large sequences that do not need to exist in memory all at once.</p></article>
+<article class="question"><span>07 · ERROR HANDLING</span><h3>Why use <code>with open(...)</code> for files?</h3><p>The <code>with</code> statement manages resource cleanup. The file is closed automatically when the block finishes, including when an exception interrupts the block.</p></article>
+<article class="question"><span>08 · OOP</span><h3>What is inheritance and what does <code>super()</code> do?</h3><p>Inheritance allows a class to reuse or specialise behaviour from a base class. <code>super()</code> delegates to the next class in the method resolution order, which is especially important in multiple inheritance.</p></article>
+<article class="question"><span>09 · PYTHON RUNTIME</span><h3>What is the GIL in CPython?</h3><p>The Global Interpreter Lock (GIL) has historically allowed only one thread at a time to execute Python bytecode in a conventional CPython build. This can limit CPU-bound threading, while threads remain useful for many I/O-bound tasks. Python versions and build configurations are evolving, so qualify the answer by implementation and version.</p></article>
+<article class="question"><span>10 · DESIGN</span><h3>What makes a function easy to test and maintain?</h3><p>A focused responsibility, explicit inputs, predictable output, limited hidden state, meaningful names, and clear handling of invalid data. Small functions are easier to test in isolation.</p></article>
+</div>
+<div class="practice-panel"><div><span class="card-kicker">SPEAK YOUR ANSWERS</span><h3>Use this response structure</h3></div><ol><li>Start with a one-sentence definition.</li><li>Explain the purpose or problem the concept solves.</li><li>Give a small example or compare it with a related concept.</li><li>Mention one limitation, trade-off, or common use case.</li></ol></div>
+</section>
+
+
+</main>
+</div>
+
+</body>
+</html>

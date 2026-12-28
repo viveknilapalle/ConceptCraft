@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Functions, scope &amp; comprehensions | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="" href="05-collections.html"><span>05</span> Collections</a>
+<a class="active" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+
+
+
+
+
+<section class="chapter" id="functions">
+<div class="chapter-head"><div class="chapter-no">06</div><div><span class="eyebrow">CORE PYTHON</span><h2>Functions, scope &amp; comprehensions</h2><p class="chapter-lead">Functions give a program structure. They let you name a task, provide inputs, return results, and reuse logic without duplication.</p></div></div>
+<div class="section-grid">
+<article class="note-card span-2"><span class="card-kicker">FUNCTION DEFINITION</span><h3>Define once, call when needed</h3><p>A <b>function</b> is a reusable block of code that performs a focused task. A function can accept parameters and return a result. The <code>return</code> statement sends a value back to the caller and ends that function call.</p><pre><code>def calculate_average(scores):
+    """Return the arithmetic mean of scores."""
+    if not scores:
+        return 0
+    return sum(scores) / len(scores)
+
+average = calculate_average([70, 80, 90])
+print(average)  <span class="comment"># 80.0</span></code></pre><p>A function without an explicit <code>return</code> statement returns <code>None</code>.</p></article>
+<article class="note-card"><span class="card-kicker">PARAMETERS &amp; ARGUMENTS</span><h3>Inputs to a function</h3><pre><code>def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
+
+print(greet("Asha"))
+print(greet("Ravi", greeting="Welcome"))</code></pre><p><b>Parameter:</b> the name in the function definition. <b>Argument:</b> the value supplied when calling the function. Default parameters make an argument optional.</p></article>
+<article class="note-card"><span class="card-kicker">FLEXIBLE ARGUMENTS</span><h3><code>*args</code> and <code>**kwargs</code></h3><pre><code>def show_details(*args, **kwargs):
+    print(args)
+    print(kwargs)
+
+show_details(10, 20, name="Asha", city="Pune")</code></pre><p><code>*args</code> collects extra positional arguments into a tuple. <code>**kwargs</code> collects extra keyword arguments into a dictionary.</p></article>
+<article class="note-card"><span class="card-kicker">SCOPE</span><h3>Where a name can be accessed</h3><p>Python resolves names using the <b>LEGB</b> rule:</p><ol class="compact-list"><li><b>Local</b> — inside the current function.</li><li><b>Enclosing</b> — inside an outer function.</li><li><b>Global</b> — at module level.</li><li><b>Built-in</b> — names provided by Python.</li></ol><pre><code>tax_rate = 0.18
+
+def total_with_tax(price):
+    tax = price * tax_rate
+    return price + tax</code></pre><p>Prefer passing dependencies as parameters when practical. It makes functions easier to test and reuse.</p></article>
+<article class="note-card"><span class="card-kicker">MULTIPLE VALUES</span><h3>Return and unpack tuples</h3><pre><code>def statistics(values):
+    total = sum(values)
+    average = total / len(values)
+    highest = max(values)
+    return total, average, highest
+
+total, average, highest = statistics([70, 80, 90])</code></pre><p>Python returns a single tuple containing the three values. Tuple unpacking assigns each element to a corresponding name.</p></article>
+<article class="note-card span-2"><span class="card-kicker">COMPREHENSIONS</span><h3>Create collections concisely</h3><p>A comprehension builds a new collection from an iterable, optionally filtering items. Use it when the transformation is short and easy to read.</p><div class="code-pair"><div><label>LIST COMPREHENSION</label><pre><code>scores = [60, 75, 90, 55]
+passed = [s for s in scores if s &gt;= 70]
+print(passed)
+<span class="comment"># [75, 90]</span></code></pre></div><div><label>DICTIONARY COMPREHENSION</label><pre><code>names = ["Asha", "Ravi"]
+lengths = {name: len(name) for name in names}
+print(lengths)
+<span class="comment"># {'Asha': 4, 'Ravi': 4}</span></code></pre></div></div><p>General list pattern: <code>[expression for item in iterable if condition]</code>. Set and dictionary comprehensions use <code>{...}</code> with their respective element or key-value expressions.</p></article>
+<article class="note-card"><span class="card-kicker">GENERATOR</span><h3>Produce values lazily</h3><pre><code>def squares(limit):
+    for number in range(limit):
+        yield number ** 2
+
+for value in squares(4):
+    print(value)</code></pre><p>A generator yields values one at a time instead of building the entire result in memory immediately. This is useful for large sequences or streaming data.</p></article>
+</div>
+<div class="practice-panel"><div><span class="card-kicker">PRACTICE PROMPTS</span><h3>Design reusable logic</h3></div><ol><li>Write a function that accepts a list of numbers and returns the minimum, maximum, and average.</li><li>Write a function with a default tax rate and allow the caller to override it.</li><li>Use a comprehension to create a list of squares for even numbers between 1 and 20.</li><li>Explain why returning a value is usually more reusable than printing it inside a function.</li></ol></div>
+</section>
+
+
+
+
+
+
+</main>
+</div>
+
+</body>
+</html>

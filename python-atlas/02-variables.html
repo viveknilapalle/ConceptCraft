@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Variables, objects &amp; data types | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="active" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="" href="05-collections.html"><span>05</span> Collections</a>
+<a class="" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+
+<section class="chapter" id="variables">
+<div class="chapter-head"><div class="chapter-no">02</div><div><span class="eyebrow">FOUNDATIONS</span><h2>Variables, objects &amp; data types</h2><p class="chapter-lead">Understand how names refer to values, why types matter, and how Python handles mutable and immutable objects.</p></div></div>
+<div class="section-grid">
+<article class="note-card span-2"><span class="card-kicker">DEFINITION</span><h3>Variable names are references to objects</h3><p>A <b>variable</b> is a name bound to an object. In Python, a variable is not a fixed memory box with a permanently declared type. A name can be rebound to refer to a different object.</p><pre><code>age = 21
+name = "Aarav"
+price = 149.50
+
+print(age)
+print(type(name))
+print(type(price))</code></pre><div class="output"><span>OUTPUT</span><code>21<br/>&lt;class 'str'&gt;<br/>&lt;class 'float'&gt;</code></div><p><code>type()</code> returns the type of an object. It is useful while learning and debugging unfamiliar data.</p></article>
+<article class="note-card"><span class="card-kicker">BUILT-IN TYPES</span><h3>Common data types</h3><div class="type-list"><div><code>int</code><span>Whole numbers</span><small><code>count = 12</code></small></div><div><code>float</code><span>Floating-point numbers</span><small><code>rate = 8.5</code></small></div><div><code>str</code><span>Text / character sequence</span><small><code>city = "Pune"</code></small></div><div><code>bool</code><span>Logical value</span><small><code>active = True</code></small></div><div><code>NoneType</code><span>Absence of a value</span><small><code>result = None</code></small></div></div></article>
+<article class="note-card"><span class="card-kicker">COLLECTION TYPES</span><h3>Container types</h3><div class="type-list"><div><code>list</code><span>Ordered, mutable sequence</span><small><code>[10, 20, 30]</code></small></div><div><code>tuple</code><span>Ordered, immutable sequence</span><small><code>(10, 20)</code></small></div><div><code>set</code><span>Unique elements</span><small><code>{10, 20}</code></small></div><div><code>dict</code><span>Key-value mapping</span><small><code>{"id": 7}</code></small></div></div></article>
+<article class="note-card span-2"><span class="card-kicker">IMPORTANT DISTINCTION</span><h3>Mutable vs immutable</h3><p><b>Mutable objects</b> can be changed after creation. Lists, dictionaries, and sets are common mutable types. <b>Immutable objects</b> cannot be changed in place. Integers, floats, strings, and tuples are common immutable types.</p><div class="code-pair"><div><label>MUTABLE LIST</label><pre><code>scores = [70, 80]
+scores.append(90)
+print(scores)
+<span class="comment"># [70, 80, 90]</span></code></pre></div><div><label>IMMUTABLE STRING</label><pre><code>language = "Py"
+language = language + "thon"
+print(language)
+<span class="comment"># Python</span></code></pre></div></div><p>The string example does not modify the original string object. The name is rebound to the result of concatenation.</p></article>
+<article class="note-card"><span class="card-kicker">NAMING CONVENTIONS</span><h3>Write readable identifiers</h3><ul class="clean-list"><li>Use letters, digits, and underscores.</li><li>Do not begin a name with a digit.</li><li>Names are case-sensitive: <code>score</code> and <code>Score</code> differ.</li><li>Use <code>snake_case</code> for variables and functions.</li><li>Avoid overwriting built-ins such as <code>list</code>, <code>str</code>, and <code>sum</code>.</li></ul><pre><code>average_score = 82.5
+student_count = 30</code></pre></article>
+<article class="note-card"><span class="card-kicker">CONVERSION</span><h3>Convert types deliberately</h3><p><b>Type conversion</b> creates a value of another type. Conversion may fail if the original value is not valid for the target type.</p><pre><code>raw_age = "21"
+age = int(raw_age)
+print(age + 1)  <span class="comment"># 22</span>
+
+raw_price = "49.90"
+price = float(raw_price)</code></pre><div class="warning"><b>Watch out:</b> <code>int("21.5")</code> raises <code>ValueError</code>. Convert to <code>float</code> first if decimal input is expected.</div></article>
+</div>
+<div class="practice-panel"><div><span class="card-kicker">PRACTICE PROMPTS</span><h3>Try without copying the examples</h3></div><ol><li>Create variables for a product name, quantity, price, and availability. Print their values and types.</li><li>Predict the result when two names refer to the same list and one name appends a value.</li><li>Ask the user for their birth year, convert it to an integer, and calculate an approximate age.</li><li>Explain why changing a string is different from appending to a list.</li></ol></div>
+</section>
+
+
+
+
+
+
+
+
+
+
+</main>
+</div>
+
+</body>
+</html>

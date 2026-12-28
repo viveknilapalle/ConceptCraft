@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Structured Python study notes with explanations, examples, practice prompts and common mistakes." name="description"/>
+<title>Collections: lists, tuples, sets &amp; dictionaries | Python Field Notes</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<a aria-label="Python Field Notes home" class="brand" href="index.html">
+<span class="brand-mark">Py</span>
+<span><strong>PYTHON FIELD NOTES</strong><small>LEARN · UNDERSTAND · APPLY</small></span>
+</a>
+<div class="topbar-right"><span class="edition">STUDY EDITION</span><a class="top-link" href="index.html">Revision guide <span>↗</span></a></div>
+</header>
+<div class="layout" id="top">
+<aside class="sidebar">
+<div class="side-intro"><span class="eyebrow">YOUR NOTEBOOK</span><h2>Python, from<br/>the ground up.</h2><p>Clear concepts, practical code, and the reasoning behind the syntax.</p></div>
+<nav aria-label="Notes contents" class="toc">
+<span class="toc-label">FOUNDATIONS</span>
+<a class="" href="01-start.html"><span>01</span> Python &amp; environment</a>
+<a class="" href="02-variables.html"><span>02</span> Variables &amp; data types</a>
+<a class="" href="03-operators.html"><span>03</span> Operators, strings &amp; I/O</a>
+<a class="" href="04-control.html"><span>04</span> Decisions &amp; loops</a>
+<span class="toc-label">CORE PYTHON</span>
+<a class="active" href="05-collections.html"><span>05</span> Collections</a>
+<a class="" href="06-functions.html"><span>06</span> Functions &amp; comprehensions</a>
+<a class="" href="07-errors.html"><span>07</span> Errors, files &amp; modules</a>
+<a class="" href="08-oop.html"><span>08</span> Object-oriented Python</a>
+<span class="toc-label">APPLY &amp; REVISE</span>
+<a class="" href="09-practice.html"><span>09</span> Worked examples &amp; project</a>
+<a class="" href="10-interview.html"><span>10</span> Interview concepts</a>
+<a class="" href="11-revision.html"><span>11</span> Mistakes &amp; revision sheet</a>
+</nav>
+<div class="sidebar-note"><span class="note-icon">✳</span><p><b>How to use these notes</b>Read the explanation, trace the code manually, run it, then attempt the practice prompts without looking at the example.</p></div>
+</aside>
+<main class="content">
+
+
+
+
+
+
+<section class="chapter" id="collections">
+<div class="chapter-head"><div class="chapter-no">05</div><div><span class="eyebrow">CORE PYTHON</span><h2>Collections: lists, tuples, sets &amp; dictionaries</h2><p class="chapter-lead">Collections let you group related values. Choosing the right collection makes code simpler and more efficient.</p></div></div>
+<div class="section-grid">
+<article class="note-card span-2"><span class="card-kicker">COMPARISON GUIDE</span><h3>Which collection should you choose?</h3><div class="table-wrap"><table><thead><tr><th>Type</th><th>Ordered</th><th>Mutable</th><th>Duplicates</th><th>Best suited for</th></tr></thead><tbody><tr><td><code>list</code></td><td>Yes</td><td>Yes</td><td>Allowed</td><td>Sequences that change</td></tr><tr><td><code>tuple</code></td><td>Yes</td><td>No</td><td>Allowed</td><td>Fixed grouped values</td></tr><tr><td><code>set</code></td><td>No positional order</td><td>Yes</td><td>Not allowed</td><td>Uniqueness and membership</td></tr><tr><td><code>dict</code></td><td>Insertion order</td><td>Yes</td><td>Keys are unique</td><td>Labelled, key-based data</td></tr></tbody></table></div><p class="small muted">Dictionary insertion order is guaranteed in modern Python. Sets do not provide positional indexing.</p></article>
+<article class="note-card"><span class="card-kicker">LIST</span><h3>Ordered and mutable</h3><pre><code>scores = [72, 85, 91]
+scores.append(88)
+scores[0] = 75
+
+print(scores)
+print(scores[1:3])
+print(sum(scores), max(scores))</code></pre><p>Useful methods: <code>append()</code>, <code>extend()</code>, <code>insert()</code>, <code>remove()</code>, <code>pop()</code>, and <code>sort()</code>.</p><div class="warning"><b>Remember:</b> <code>list.sort()</code> changes the list in place and returns <code>None</code>. Use <code>sorted(list)</code> when you need a new sorted list.</div></article>
+<article class="note-card"><span class="card-kicker">TUPLE</span><h3>Ordered and immutable</h3><pre><code>coordinates = (17.4, 78.5)
+latitude, longitude = coordinates
+
+print(latitude)
+print(longitude)</code></pre><p>Tuples are useful for fixed records, returning multiple values, and representing values that should not be changed accidentally. A tuple can contain mutable objects, though the tuple's own item references cannot be reassigned.</p></article>
+<article class="note-card"><span class="card-kicker">SET</span><h3>Unique elements</h3><pre><code>subjects = ["Python", "SQL", "Python", "Excel"]
+unique_subjects = set(subjects)
+
+print(unique_subjects)
+print("SQL" in unique_subjects)</code></pre><p>Sets are useful for removing duplicates, membership tests, and set operations such as union (<code>|</code>), intersection (<code>&amp;</code>), and difference (<code>-</code>).</p></article>
+<article class="note-card"><span class="card-kicker">DICTIONARY</span><h3>Key-value mapping</h3><pre><code>student = {
+    "name": "Aarav",
+    "course": "Python",
+    "score": 85
+}
+
+print(student["name"])
+print(student.get("city", "Not provided"))
+student["city"] = "Hyderabad"</code></pre><p>Use square-bracket lookup when the key is expected to exist. Use <code>.get()</code> when a missing key should return a default rather than raise <code>KeyError</code>.</p></article>
+<article class="note-card span-2"><span class="card-kicker">PRACTICAL DICTIONARY PATTERN</span><h3>Frequency counting</h3><p>A dictionary is a natural choice when you need to count occurrences of items. The item becomes the key and its count becomes the value.</p><pre><code>words = ["python", "sql", "python", "excel", "python"]
+counts = {}
+
+for word in words:
+    counts[word] = counts.get(word, 0) + 1
+
+print(counts)
+<span class="comment"># {'python': 3, 'sql': 1, 'excel': 1}</span></code></pre><p><code>counts.get(word, 0)</code> means “return the current count, or zero if this word has not appeared before.”</p></article>
+</div>
+<div class="practice-panel"><div><span class="card-kicker">PRACTICE PROMPTS</span><h3>Choose the right structure</h3></div><ol><li>Store a student's name, roll number, and marks for five subjects. Choose a suitable structure and explain why.</li><li>Remove duplicate email addresses from a list while preserving the original list separately.</li><li>Build a word-frequency counter from a sentence.</li><li>Given two sets of course names, find common courses and courses unique to each set.</li></ol></div>
+</section>
+
+
+
+
+
+
+
+</main>
+</div>
+
+</body>
+</html>
