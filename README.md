@@ -16,6 +16,7 @@ The idea is to combine two things: strengthening my understanding of technical t
 |---|---|---|---|
 | **SQL Atlas** | An interactive SQL learning dashboard covering fundamentals, queries, joins, aggregation, subqueries, database design, advanced SQL, and interview practice. | Available | [Open SQL Atlas](https://viveknilapalle.github.io/ConceptCraft/SQL-atlas/) |
 | **Python Atlas** | A subject-focused resource for Python programming concepts, examples, and revision. | Available | [open Python atlas ](https://viveknilapalle.github.io/ConceptCraft/python-atlas/) |
+| **MS Atlas** | A visual engineering notebook covering microservices architecture, messaging, reliability, security, and platform delivery. | Available | [Open MS Atlas](https://viveknilapalle.github.io/ConceptCraft/Microservices/) |
 | **DBMS Atlas** | A learning resource for database management concepts, data models, normalization, and transactions. | Planned | Coming soon |
 | **Statistics Atlas** | An interactive resource for statistics, probability, distributions, and data analysis. | Planned | Coming soon |
 | **Machine Learning Atlas** | A learning resource for machine learning concepts, algorithms, and model evaluation. | Planned | Coming soon |
@@ -57,7 +58,7 @@ ConceptCraft/
 │   ├── index.html              # SQL Atlas website
 │   └── README.md               # SQL Atlas documentation
 │
-├── Python-atlas/
+├── python-atlas/
 │   └── ...
 │
 ├── DBMS-atlas/
@@ -70,7 +71,9 @@ ConceptCraft/
     └── ...
 ```
 
-The root `index.html` is the landing page for the collection. Each subject project lives in its own folder and has its own `index.html`, allowing it to be opened through a separate URL.
+The root `index.html` is the landing page for the collection. Each subject project lives in its own folder and has its own `index.html`, allowing it to be opened through a separate URL. MS Atlas lives in `Microservices/` and includes its own project guide.
+
+The currently published project folders are `SQL-atlas/`, `python-atlas/`, and `Microservices/`. The remaining atlas entries in the project list are planned.
 
 ## 🌐 Deployment
 
@@ -79,6 +82,7 @@ ConceptCraft is hosted using **GitHub Pages**.
 - **Main collection:** [https://viveknilapalle.github.io/ConceptCraft/](https://viveknilapalle.github.io/ConceptCraft/)
 - **SQL Atlas:** [https://viveknilapalle.github.io/ConceptCraft/SQL-atlas/](https://viveknilapalle.github.io/ConceptCraft/SQL-atlas/)
 - **Python Atlas:** [https://viveknilapalle.github.io/ConceptCraft/python-atlas/](https://viveknilapalle.github.io/ConceptCraft/python-atlas/)
+- **MS Atlas:** [https://viveknilapalle.github.io/ConceptCraft/Microservices/](https://viveknilapalle.github.io/ConceptCraft/Microservices/)
 
 ### GitHub Pages configuration
 
@@ -94,6 +98,8 @@ To publish a new subject project:
 3. Add a project-specific `README.md`.
 4. Add a link to the project in the root `index.html` and update the project list in this README.
 5. Push the changes to the publishing branch and wait for GitHub Pages to finish deploying.
+
+With the Pages source set to the `main` branch and repository root as listed above, pushing a commit to `main` publishes the updated static site, including MS Atlas at `/Microservices/`.
 
 Each project can then be accessed at:
 
